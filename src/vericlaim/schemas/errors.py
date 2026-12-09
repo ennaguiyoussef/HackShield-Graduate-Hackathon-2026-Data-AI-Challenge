@@ -4,11 +4,11 @@ from pydantic import BaseModel
 
 
 class PipelineErrorCode(str, Enum):
-    INGESTION_ERROR = "ingestion_error"
-    VALIDATION_ERROR = "validation_error"
-    AGENT_ERROR = "agent_error"
-    CITATION_ERROR = "citation_error"
-    STORAGE_ERROR = "storage_error"
+    INVALID_INPUT = "invalid_input"
+    LOW_QUALITY = "low_quality"
+    EXTRACTION_FAILED = "extraction_failed"
+    CITATION_INVALID = "citation_invalid"
+    NEEDS_HUMAN_REVIEW = "needs_human_review"
 
 
 class AgentTelemetry(BaseModel):
