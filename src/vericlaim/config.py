@@ -11,6 +11,17 @@ def _default_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _load_dotenv_if_available(project_root: Path) -> None:
+    """Charge `.env` sans écraser les variables déjà présentes dans `os.environ`."""
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    env_file = project_root / ".env"
+    if env_file.is_file():
+        load_dotenv(dotenv_path=env_file, override=False)
+
+
 @dataclass(frozen=True)
 class Settings:
     """Paramètres d'exécution sans aucun secret codé en dur."""
@@ -22,12 +33,18 @@ class Settings:
     synthetic_dataset_dir: Path = field(init=False)
     results_dir: Path = field(init=False)
 
-    llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""))
+    llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""), repr=False)
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", ""))
     supabase_url: str = field(default_factory=lambda: os.getenv("SUPABASE_URL", ""))
-    supabase_anon_key: str = field(default_factory=lambda: os.getenv("SUPABASE_ANON_KEY", ""))
+    supabase_anon_key: str = field(
+        default_factory=lambda: os.getenv("SUPABASE_ANON_KEY", ""),
+        repr=False,
+    )
     langfuse_public_key: str = field(default_factory=lambda: os.getenv("LANGFUSE_PUBLIC_KEY", ""))
-    langfuse_secret_key: str = field(default_factory=lambda: os.getenv("LANGFUSE_SECRET_KEY", ""))
+    langfuse_secret_key: str = field(
+        default_factory=lambda: os.getenv("LANGFUSE_SECRET_KEY", ""),
+        repr=False,
+    )
     langfuse_host: str = field(default_factory=lambda: os.getenv("LANGFUSE_HOST", ""))
     cors_origins: tuple[str, ...] = field(
         default_factory=lambda: tuple(
@@ -62,5 +79,6 @@ class Settings:
 
 
 def get_settings() -> Settings:
-    """Retourne une instance fraîche de configuration."""
+    """Charge `.env` si disponible puis retourne une instance fraîche de configuration."""
+    _load_dotenv_if_available(_default_root())
     return Settings()
