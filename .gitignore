@@ -1,12 +1,76 @@
+# --- Fichiers d'agents IA & notes locales ---
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.cursor/
+.antigravity/
+.agent/
+*.local.md
+
+# --- Secrets & configuration privee ---
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+credentials*.json
+kaggle.json
+*secret*.json
+
+# --- Datasets lourds / non redistribuables (DATASETS.md / SUBMISSION.md) ---
+data/raw/
+data/vehide/*
+!data/vehide/README.md
+data/cardd/
+data/external/
+data/cache/
+data/**/*.zip
+data/**/*.tar.gz
+data/**/*.7z
+
+# --- Poids de modeles & caches ML ---
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+.huggingface/
+.cache/
+
+# --- Python, tests, bases dev & logs ---
 __pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# --- Frontend / Node ---
 .next/
 node_modules/
-data/raw/
-*.log
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Fichiers organisateurs existants ---
 participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
