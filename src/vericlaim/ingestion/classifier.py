@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from vericlaim.schemas.claim import AttachmentType
 
 EXTENSION_MAP: dict[str, AttachmentType] = {

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from typing import Any
+
 from vericlaim.ingestion.classifier import classify_attachment
 from vericlaim.ingestion.validator import validate_attachment_file
 from vericlaim.schemas.claim import Attachment, ClaimInput
