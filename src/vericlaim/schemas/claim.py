@@ -1,11 +1,39 @@
-"""Modèles Pydantic v2 d'entrée dossier et police (Responsable : Youssef — Carte 2).
+from enum import Enum
+from pathlib import Path
+from typing import Any
+from pydantic import BaseModel, Field
+from vericlaim.schemas.errors import IngestionIssue
 
-Couvre :
-- `AttachmentInput` (type image/pdf/audio/text + chemin résolu)
-- `PolicyInput` (`policy_id`, `effective_from`, `effective_to`, `coverage`, `deductible_eur`)
-- `ClaimInput` (format unifié `sample-claim` et `synthetic-dataset`)
-"""
 
-from __future__ import annotations
+class AttachmentType(str, Enum):
+    IMAGE = "image"
+    PDF = "pdf"
+    TEXT = "text"
+    AUDIO = "audio"
+    UNKNOWN = "unknown"
 
-# À implémenter lors de la Carte 2 (gel des interfaces) avec Pydantic v2.
+
+class Attachment(BaseModel):
+    raw_path: str
+    resolved_path: Path
+    file_type: AttachmentType
+    exists: bool = False
+    is_readable: bool = False
+    size_bytes: int = 0
+
+
+class ClaimInput(BaseModel):
+    claim_id: str
+    policy_id: str
+    domain: str = "auto"
+    incident_date: str
+    incident_type: str = "collision"
+    incident_description: str
+    estimated_amount_eur: float = 0.0
+    attachments: list[Attachment] = Field(default_factory=list)
+    issues: list[IngestionIssue] = Field(default_factory=list)
+    raw_data: dict[str, Any] = Field(default_factory=dict)
+
+    @property
+    def has_critical_issues(self) -> bool:
+        return len(self.issues) > 0

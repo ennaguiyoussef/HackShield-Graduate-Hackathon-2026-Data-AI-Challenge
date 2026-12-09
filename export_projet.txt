@@ -1,0 +1,2744 @@
+﻿=== RACINE DU PROJET ===
+C:\Users\HP\Documents\projects\HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+
+=== STRUCTURE DES DOSSIERS ET FICHIERS ===
+├── .github/
+│   └── workflows/
+│       └── ci.yml (1.2 KB)
+├── contracts/
+│   └── evidence-store.schema.json (1.4 KB)
+├── data/
+│   ├── sample-claim/
+│   │   ├── claim.json (0.7 KB)
+│   │   ├── expected-evidence-store.json (2.2 KB)
+│   │   └── repair-estimate.txt (0.2 KB)
+│   ├── synthetic-dataset/
+│   │   ├── contracts/
+│   │   │   └── auto-policy-synthetic.md (0.9 KB)
+│   │   ├── claims.json (1.4 KB)
+│   │   ├── expected-results.json (0.7 KB)
+│   │   ├── policies.json (0.9 KB)
+│   │   └── README.md (1.2 KB)
+│   └── vehide/
+│       └── README.md (1.6 KB)
+├── docs/
+│   └── .gitkeep (0 KB)
+├── frontend/
+│   ├── public/
+│   │   └── .gitkeep (0 KB)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── evaluation/
+│   │   │   │   └── page.tsx (1.4 KB)
+│   │   │   ├── review/
+│   │   │   │   └── page.tsx (1.1 KB)
+│   │   │   ├── globals.css (0.1 KB)
+│   │   │   ├── layout.tsx (0.9 KB)
+│   │   │   └── page.tsx (2.4 KB)
+│   │   ├── components/
+│   │   │   └── Navbar.tsx (1.7 KB)
+│   │   └── lib/
+│   │       ├── api.ts (1.4 KB)
+│   │       └── types.ts (1.4 KB)
+│   ├── .env.local.example (0 KB)
+│   ├── Dockerfile (0.7 KB)
+│   ├── next.config.mjs (0.1 KB)
+│   ├── package.json (0.6 KB)
+│   ├── postcss.config.mjs (0.2 KB)
+│   ├── tailwind.config.ts (0.3 KB)
+│   └── tsconfig.json (0.6 KB)
+├── results/
+│   └── .gitkeep (0 KB)
+├── sql/
+│   └── supabase_schema.sql (3.8 KB)
+├── src/
+│   └── vericlaim/
+│       ├── agents/
+│       │   ├── __init__.py (0.2 KB)
+│       │   ├── arbiter.py (0.3 KB)
+│       │   ├── audio_agent.py (0.2 KB)
+│       │   ├── base.py (1.2 KB)
+│       │   ├── consistency.py (0.3 KB)
+│       │   ├── contract_rag.py (0.3 KB)
+│       │   ├── doc_agent.py (0.2 KB)
+│       │   ├── form_agent.py (0.2 KB)
+│       │   ├── fraud_agent.py (0.3 KB)
+│       │   ├── image_agent.py (0.2 KB)
+│       │   └── letter_agent.py (0.2 KB)
+│       ├── api/
+│       │   ├── routes/
+│       │   │   ├── __init__.py (0.3 KB)
+│       │   │   ├── claims.py (0.7 KB)
+│       │   │   ├── metrics.py (0.4 KB)
+│       │   │   └── reviews.py (0.4 KB)
+│       │   ├── __init__.py (0.1 KB)
+│       │   └── main.py (1.3 KB)
+│       ├── evaluation/
+│       │   ├── __init__.py (0.1 KB)
+│       │   ├── holdout.py (0.3 KB)
+│       │   ├── metrics.py (0.4 KB)
+│       │   ├── perturbations.py (0.4 KB)
+│       │   └── runner.py (0.2 KB)
+│       ├── ingestion/
+│       │   ├── __init__.py (0.1 KB)
+│       │   ├── classifier.py (0.2 KB)
+│       │   ├── loaders.py (0.4 KB)
+│       │   └── validator.py (0.3 KB)
+│       ├── orchestrator/
+│       │   ├── __init__.py (0.1 KB)
+│       │   └── pipeline.py (0.5 KB)
+│       ├── schemas/
+│       │   ├── __init__.py (0.2 KB)
+│       │   ├── claim.py (0.4 KB)
+│       │   ├── decision.py (0.6 KB)
+│       │   ├── errors.py (0.9 KB)
+│       │   └── evidence_store.py (0.6 KB)
+│       ├── storage/
+│       │   ├── __init__.py (0.2 KB)
+│       │   └── repository.py (1 KB)
+│       ├── validators/
+│       │   ├── __init__.py (0.1 KB)
+│       │   ├── blind_arbiter_guard.py (0.3 KB)
+│       │   ├── citation_validator.py (0.4 KB)
+│       │   └── schema_validator.py (0.2 KB)
+│       ├── __init__.py (0.1 KB)
+│       └── config.py (2.5 KB)
+├── tests/
+│   ├── integration/
+│   │   └── __init__.py (0.1 KB)
+│   ├── unit/
+│   │   ├── __init__.py (0 KB)
+│   │   └── test_project_structure.py (3.5 KB)
+│   ├── __init__.py (0.1 KB)
+│   └── conftest.py (0.4 KB)
+├── .dockerignore (0.3 KB)
+├── .env.example (0.3 KB)
+├── .gitignore (1.1 KB)
+├── ARCHITECTURE.md (2.2 KB)
+├── BRIEF.md (1.4 KB)
+├── COLLABORATION.md (1.2 KB)
+├── DATASETS.md (5.8 KB)
+├── docker-compose.yml (1.1 KB)
+├── Dockerfile.backend (0.7 KB)
+├── EVALUATION.md (0.4 KB)
+├── EVALUATOR_GUIDE.md (3.9 KB)
+├── pyproject.toml (0.9 KB)
+├── README.md (4.3 KB)
+├── requirements.txt (0.2 KB)
+├── RESULTS_EXPECTATIONS.md (3.3 KB)
+└── SUBMISSION.md (1.2 KB)
+
+=== CONTENU DES FICHIERS ===
+
+--------------------------------------------------
+FICHIER : .github\workflows\ci.yml
+--------------------------------------------------
+name: VeriClaim CI
+
+on:
+  push:
+    branches:
+      - BRANCH_WISD-Team
+      - main
+  pull_request:
+    branches:
+      - BRANCH_WISD-Team
+      - main
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check src tests
+
+      - name: Run pytest
+        run: pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Typecheck TypeScript
+        run: npm run typecheck
+
+      - name: Build Next.js app
+        run: npm run build
+
+
+--------------------------------------------------
+FICHIER : contracts\evidence-store.schema.json
+--------------------------------------------------
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VeriClaim EvidenceStore",
+  "type": "object",
+  "required": ["claim_id", "domain", "evidences", "fraud", "consistency"],
+  "properties": {
+    "claim_id": { "type": "string" },
+    "domain": { "type": "string", "enum": ["auto"] },
+    "evidences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_type", "claim", "confidence"],
+        "properties": {
+          "evidence_id": { "type": "string", "pattern": "^ev-[a-z0-9-]+$" },
+          "source_type": { "type": "string", "enum": ["form", "image", "pdf", "audio", "contract"] },
+          "source_ref": { "type": "string" },
+          "claim": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "attributes": { "type": "object" }
+        }
+      }
+    },
+    "fraud": {
+      "type": "object",
+      "required": ["score", "signals"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "signals": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "required": ["status", "issues"],
+      "properties": {
+        "status": { "type": "string", "enum": ["consistent", "ambiguous", "inconsistent"] },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
+
+--------------------------------------------------
+FICHIER : data\sample-claim\claim.json
+--------------------------------------------------
+{
+  "claim_id": "CLM-DEMO-001",
+  "domain": "auto",
+  "declared_at": "2026-11-18T09:30:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "location": "Parking public - zone A",
+    "description": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+    "estimated_amount_eur": 1850
+  },
+  "policy": {
+    "policy_id": "POL-SYN-001",
+    "coverage": "dommages collision",
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-left-side.svg" },
+    { "type": "image", "path": "damage-front-bumper.svg" },
+    { "type": "image", "path": "damage-rear-view.svg" },
+    { "type": "pdf", "path": "repair-estimate.txt" }
+  ]
+}
+
+--------------------------------------------------
+FICHIER : data\sample-claim\expected-evidence-store.json
+--------------------------------------------------
+{
+  "claim_id": "CLM-DEMO-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1,
+      "attributes": { "incident_date": "2026-11-17" }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Montant total TTC",
+      "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": { "amount_eur": 1850 }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#left-door",
+      "claim": "L'image synthetique montre un dommage lateral sur la portiere avant gauche.",
+      "confidence": 0.9,
+      "attributes": { "zone": "portiere avant gauche", "severity": "moderate" }
+    },
+    {
+      "evidence_id": "ev-image-front-bumper-clear",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg#front-bumper",
+      "claim": "La vue avant ne montre pas de dommage notable sur le pare-chocs.",
+      "confidence": 0.86,
+      "attributes": { "zone": "pare-chocs avant", "severity": "none" }
+    },
+    {
+      "evidence_id": "ev-image-rear-view-clear",
+      "source_type": "image",
+      "source_ref": "damage-rear-view.svg#rear-view",
+      "claim": "La vue arriere ne montre pas de dommage notable.",
+      "confidence": 0.88,
+      "attributes": { "zone": "arriere", "severity": "none" }
+    },
+    {
+      "evidence_id": "ev-policy-collision-coverage",
+      "source_type": "contract",
+      "source_ref": "policy-synthetic-001#dommages-collision",
+      "claim": "La garantie dommages collision est active pour ce dossier.",
+      "confidence": 0.95,
+      "attributes": { "coverage": "dommages collision" }
+    }
+  ],
+  "fraud": {
+    "score": 0.12,
+    "signals": ["Aucune incoherence temporelle detectee dans le cas de demonstration."]
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}
+
+--------------------------------------------------
+FICHIER : data\sample-claim\repair-estimate.txt
+--------------------------------------------------
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-001
+Vehicule: modele fictif VC-01
+Zone: aile avant gauche et portiere avant gauche
+Montant total TTC: 1850 EUR
+Date du devis: 2026-11-18
+
+--------------------------------------------------
+FICHIER : data\synthetic-dataset\contracts\auto-policy-synthetic.md
+--------------------------------------------------
+# Synthetic Auto Policy
+
+## Clause C-01 - Collision damage
+
+Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.
+
+## Clause C-02 - Mechanical failure
+
+Mechanical failure without an insured collision is excluded from `collision_damage` coverage.
+
+## Clause C-03 - Evidence requirement
+
+The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.
+
+## Clause C-04 - Fraud review
+
+Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.
+
+## Clause C-05 - Deductible
+
+When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.
+
+--------------------------------------------------
+FICHIER : data\synthetic-dataset\claims.json
+--------------------------------------------------
+[
+  {
+    "claim_id": "CLM-SYN-001",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": { "date": "2026-11-17", "type": "collision", "description": "Lateral impact while parking." },
+    "estimated_amount_eur": 1850,
+    "attachments": ["../sample-claim/damage-left-side.svg", "../sample-claim/repair-estimate.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-SYN-002",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": { "date": "2026-11-20", "type": "collision", "description": "Front impact at low speed." },
+    "estimated_amount_eur": 4200,
+    "attachments": ["../sample-claim/damage-front-bumper.svg"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-SYN-003",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": { "date": "2026-11-25", "type": "collision", "description": "Major damage reported after an alleged overnight incident." },
+    "estimated_amount_eur": 9800,
+    "attachments": ["../sample-claim/damage-left-side.svg", "../sample-claim/repair-estimate.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-SYN-004",
+    "policy_id": "POL-SYN-AUTO-004",
+    "incident": { "date": "2026-11-28", "type": "mechanical_failure", "description": "Engine failure without a collision." },
+    "estimated_amount_eur": 3100,
+    "attachments": ["../sample-claim/repair-estimate.txt"],
+    "reported_by": "policyholder"
+  }
+]
+
+--------------------------------------------------
+FICHIER : data\synthetic-dataset\expected-results.json
+--------------------------------------------------
+[
+  {
+    "claim_id": "CLM-SYN-001",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": ["C-01", "C-05"]
+  },
+  {
+    "claim_id": "CLM-SYN-002",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": ["C-03"]
+  },
+  {
+    "claim_id": "CLM-SYN-003",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": ["C-01", "C-04"]
+  },
+  {
+    "claim_id": "CLM-SYN-004",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": ["C-02"]
+  }
+]
+
+--------------------------------------------------
+FICHIER : data\synthetic-dataset\policies.json
+--------------------------------------------------
+[
+  {
+    "policy_id": "POL-SYN-AUTO-001",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "theft", "glass"],
+    "deductible_eur": 300
+  },
+  {
+    "policy_id": "POL-SYN-AUTO-002",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "theft", "glass"],
+    "deductible_eur": 500
+  },
+  {
+    "policy_id": "POL-SYN-AUTO-003",
+    "product": "auto-standard",
+    "effective_from": "2026-06-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 750
+  },
+  {
+    "policy_id": "POL-SYN-AUTO-004",
+    "product": "auto-basic",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["third_party_liability"],
+    "deductible_eur": 0
+  }
+]
+
+--------------------------------------------------
+FICHIER : data\synthetic-dataset\README.md
+--------------------------------------------------
+# Synthetic claims dataset
+
+This public pack gives teams complete, synthetic insurance cases. It is designed to complement VehiDE: VehiDE supplies vehicle-damage images, while this pack supplies the insurance context around a claim.
+
+## Contents
+
+- `claims.json`: claim forms and attachment references;
+- `policies.json`: policy, coverage, deductible and effective dates;
+- `contracts/auto-policy-synthetic.md`: contract clauses for the RAG agent;
+- `expected-results.json`: development labels and expected routing outcomes.
+
+## Cases
+
+| Case | Scenario | Expected route |
+| --- | --- | --- |
+| `CLM-SYN-001` | Covered collision, complete evidence | Automatic decision |
+| `CLM-SYN-002` | Covered collision, missing repair evidence | Human review |
+| `CLM-SYN-003` | Timing and amount inconsistencies | Fraud review |
+| `CLM-SYN-004` | Excluded type of damage | Decline with contract citation |
+
+The labels are intentionally visible for development. Teams should keep a separate hidden evaluation split for their final metrics and should not tune only on these four cases.
+
+All names, identifiers, amounts and events are fictional. Do not replace them with real customer data.
+
+--------------------------------------------------
+FICHIER : data\vehide\README.md
+--------------------------------------------------
+# VehiDE - dataset principal
+
+VehiDE est le dataset recommande pour l'agent d'evaluation des dommages automobiles.
+
+## Source
+
+- Page Kaggle : https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection
+- Taille indiquee sur la page : environ 2.35 GB
+- Contenu indique : 13 945 photos haute resolution, plus de 32 000 instances annotees et fichiers JSON de regions
+- Licence indiquee sur la page : Apache 2.0
+
+Les equipes doivent verifier la licence et citer la source dans leur presentation. Ne pas commiter les images dans ce depot.
+
+## Installation locale
+
+### Option A : interface Kaggle
+
+1. Ouvrir la page du dataset.
+2. Cliquer sur `Download`.
+3. Extraire l'archive dans ce dossier `data/vehide/`.
+
+### Option B : Kaggle CLI
+
+Apres avoir configure l'acces Kaggle localement :
+
+```powershell
+kaggle datasets download -d hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection -p data/vehide --unzip
+```
+
+La configuration Kaggle et les jetons restent locaux et ne doivent jamais etre ajoutes au depot.
+
+## Structure attendue
+
+La page du dataset fournit notamment un dossier d'images et des fichiers d'annotations JSON. Les noms exacts peuvent evoluer ; adaptez le chemin dans votre code plutot que de renommer les donnees originales.
+
+Exemple de configuration :
+
+```text
+data/vehide/
+  image/
+  0Train_via_annos.json
+  0Val_via_annos.json
+```
+
+## Regle de demonstration
+
+Le cas `data/sample-claim/` reste le jeu minimal de demonstration, afin que le prototype fonctionne meme sans telecharger VehiDE. VehiDE sert ensuite a entrainer, tester ou mesurer l'agent de vision.
+
+--------------------------------------------------
+FICHIER : docs\.gitkeep
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+FICHIER : frontend\public\.gitkeep
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+FICHIER : frontend\src\app\evaluation\page.tsx
+--------------------------------------------------
+const METRIC_CARDS = [
+  { title: "Exactitude dÃ©cision (Holdout)", value: "â€”", hint: "Split sÃ©parÃ© indÃ©pendant" },
+  { title: "Citations invalides", value: "0 %", hint: "Objectif strict : 0 %" },
+  { title: "Fraude F1 / Seuil HITL", value: "â€”", hint: "Matrice de confusion + FP/FN" },
+  { title: "Latence moy. / p95", value: "â€”", hint: "TÃ©lÃ©mÃ©trie par agent (agent_runs)" },
+];
+
+export default function EvaluationPage() {
+  return (
+    <div className="space-y-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="text-xl font-semibold text-slate-900">
+          Tableau de bord d&apos;Ã©valuation
+        </h1>
+        <p className="mt-1 text-sm text-slate-600">
+          MÃ©triques mesurÃ©es sur le split Holdout sÃ©parÃ© et les tests de perturbations
+          (piÃ¨ce manquante, date modifiÃ©e, fichier illisible).
+        </p>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {METRIC_CARDS.map((card) => (
+            <div key={card.title} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-medium text-slate-500">{card.title}</div>
+              <div className="mt-1 text-2xl font-bold text-slate-900">{card.value}</div>
+              <div className="mt-1 text-xs text-slate-500">{card.hint}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\app\review\page.tsx
+--------------------------------------------------
+export default function HumanReviewPage() {
+  return (
+    <div className="space-y-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="text-xl font-semibold text-slate-900">
+          Portail de revue humaine (HITL)
+        </h1>
+        <p className="mt-1 text-sm text-slate-600">
+          File d&apos;attente des dossiers orientÃ©s vers{" "}
+          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">human_review</code>{" "}
+          (piÃ¨ce manquante, ex. CLM-SYN-002) ou{" "}
+          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">fraud_review</code>{" "}
+          (contradictions matÃ©rielles, ex. CLM-SYN-003). Un score Ã©levÃ© reste un signal, jamais une preuve.
+        </p>
+
+        <div className="mt-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+          ConnectÃ© Ã  <code className="font-mono text-xs">/api/v1/reviews</code> (Carte 12 â€” prÃªt pour le branchement API).
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\app\globals.css
+--------------------------------------------------
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\app\layout.tsx
+--------------------------------------------------
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "VeriClaim â€” Portail DÃ©mo & Arbitrage Sinistres",
+  description: "Prototype multimodal de tri et d'arbitrage de sinistres auto (WISD-Team).",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fr">
+      <body className="min-h-screen antialiased">
+        <Navbar />
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>
+        <footer className="border-t border-slate-200 bg-white py-3 text-center text-xs text-slate-500">
+          VeriClaim Mutual (assureur fictif) Â· DonnÃ©es 100 % synthÃ©tiques Â· Arbitre aveugle aux piÃ¨ces brutes
+        </footer>
+      </body>
+    </html>
+  );
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\app\page.tsx
+--------------------------------------------------
+const DEMO_CASES = [
+  { id: "CLM-DEMO-001", label: "CLM-DEMO-001 â€” Cas complet SVG + devis (sample-claim)" },
+  { id: "CLM-SYN-001", label: "CLM-SYN-001 â€” Collision couverte (automatic, C-01 / C-05)" },
+  { id: "CLM-SYN-002", label: "CLM-SYN-002 â€” Devis manquant (human_review, C-03)" },
+  { id: "CLM-SYN-003", label: "CLM-SYN-003 â€” Contradictions (fraud_review, C-01 / C-04)" },
+  { id: "CLM-SYN-004", label: "CLM-SYN-004 â€” Panne mÃ©canique exclue (not_covered, C-02)" },
+];
+
+const PIPELINE_STEPS = [
+  "1. Dossier entrant & validation schÃ©ma",
+  "2. Sorties parallÃ¨les des spÃ©cialistes (Form / Doc / Vision)",
+  "3. EvidenceStore typÃ© & identifiants ev-*",
+  "4. Arbitre aveugle, citations vÃ©rifiÃ©es & score de fraude",
+  "5. ScÃ©nario dÃ©gradÃ© / perturbation (piÃ¨ce manquante ou illisible)",
+];
+
+export default function DemoPage() {
+  return (
+    <div className="space-y-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="text-xl font-semibold text-slate-900">
+          Portail de dÃ©monstration VeriClaim (5 Ã©tapes)
+        </h1>
+        <p className="mt-1 text-sm text-slate-600">
+          SÃ©lectionnez un dossier synthÃ©tique pour inspecter l&apos;extraction multimodale,
+          l&apos;EvidenceStore validÃ© et la dÃ©cision tracÃ©e de l&apos;arbitre aveugle.
+        </p>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DEMO_CASES.map((item) => (
+            <div
+              key={item.id}
+              className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"
+            >
+              <div className="font-semibold text-slate-900">{item.id}</div>
+              <div className="mt-0.5 text-xs text-slate-600">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900">
+          ChaÃ®ne d&apos;exÃ©cution observable (SUBMISSION.md)
+        </h2>
+        <ol className="mt-3 space-y-2">
+          {PIPELINE_STEPS.map((step) => (
+            <li
+              key={step}
+              className="rounded-lg border border-slate-100 bg-slate-50 px-4 py-2.5 text-sm text-slate-700"
+            >
+              {step}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\components\Navbar.tsx
+--------------------------------------------------
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BarChart3, FileCheck2, ShieldAlert } from "lucide-react";
+
+const NAV_ITEMS = [
+  { href: "/", label: "DÃ©mo 5 Ã©tapes", icon: FileCheck2 },
+  { href: "/review", label: "Revue humaine (HITL)", icon: ShieldAlert },
+  { href: "/evaluation", label: "Ã‰valuation & MÃ©triques", icon: BarChart3 },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+
+  return (
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-bold tracking-wider text-white">
+            VERICLAIM
+          </span>
+          <span className="text-sm font-medium text-slate-600">
+            Arbitrage multimodal &amp; traÃ§abilitÃ© Â· WISD-Team
+          </span>
+        </div>
+
+        <nav className="flex items-center gap-2">
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\lib\api.ts
+--------------------------------------------------
+import type { DecisionOutput, EvaluationSummary, HumanReviewItem } from "@/lib/types";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`API error ${response.status} on ${path}`);
+  }
+  return (await response.json()) as T;
+}
+
+export async function checkHealth(): Promise<{ status: string; service: string; version: string }> {
+  return fetchJson("/health");
+}
+
+export async function listClaims(): Promise<{ items: Array<Record<string, unknown>>; status: string }> {
+  return fetchJson("/api/v1/claims");
+}
+
+export async function evaluateClaim(claimId: string): Promise<DecisionOutput | Record<string, unknown>> {
+  return fetchJson(`/api/v1/claims/${encodeURIComponent(claimId)}/evaluate`, {
+    method: "POST",
+  });
+}
+
+export async function listReviews(): Promise<{ items: HumanReviewItem[]; status: string }> {
+  return fetchJson("/api/v1/reviews");
+}
+
+export async function getMetrics(): Promise<{ report: EvaluationSummary | null; status: string }> {
+  return fetchJson("/api/v1/metrics");
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\src\lib\types.ts
+--------------------------------------------------
+export type SourceType = "form" | "image" | "pdf" | "audio" | "contract";
+
+export type ConsistencyStatus = "consistent" | "ambiguous" | "inconsistent";
+
+export interface EvidenceItem {
+  evidence_id: string;
+  source_type: SourceType;
+  source_ref?: string;
+  claim: string;
+  confidence: number;
+  attributes?: Record<string, unknown>;
+}
+
+export interface EvidenceStore {
+  claim_id: string;
+  domain: "auto";
+  evidences: EvidenceItem[];
+  fraud: {
+    score: number;
+    signals: string[];
+  };
+  consistency: {
+    status: ConsistencyStatus;
+    issues: string[];
+  };
+}
+
+export interface DecisionOutput {
+  claim_id: string;
+  decision: "covered" | "not_covered" | "undetermined";
+  route: "automatic" | "human_review" | "fraud_review";
+  fraud_score: number;
+  fraud_signals: string[];
+  eligible_amount_eur: number | null;
+  citations: string[];
+  confidence: number;
+  needs_human_review: boolean;
+  explanation: string;
+  letter_draft?: string;
+}
+
+export interface HumanReviewItem {
+  id: string;
+  claim_id: string;
+  queue_type: "human_review" | "fraud_review";
+  review_status: "pending" | "approved" | "rejected" | "need_more_docs";
+  fraud_score: number;
+  reason: string;
+  created_at: string;
+}
+
+export interface EvaluationSummary {
+  decision_accuracy: number;
+  invalid_citation_rate: number;
+  fraud_f1: number;
+  avg_latency_ms: number;
+  p95_latency_ms: number;
+  estimated_cost_usd: number;
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\.env.local.example
+--------------------------------------------------
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+
+--------------------------------------------------
+FICHIER : frontend\Dockerfile
+--------------------------------------------------
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY package.json ./
+RUN npm install
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+RUN addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+EXPOSE 3000
+CMD ["node", "server.js"]
+
+
+--------------------------------------------------
+FICHIER : frontend\next.config.mjs
+--------------------------------------------------
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "standalone",
+};
+
+export default nextConfig;
+
+
+--------------------------------------------------
+FICHIER : frontend\package.json
+--------------------------------------------------
+{
+  "name": "vericlaim-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "next": "14.2.25",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.3"
+  }
+}
+
+
+--------------------------------------------------
+FICHIER : frontend\postcss.config.mjs
+--------------------------------------------------
+/** @type {import('postcss-load-config').Config} */
+const config = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+
+export default config;
+
+
+--------------------------------------------------
+FICHIER : frontend\tailwind.config.ts
+--------------------------------------------------
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+export default config;
+
+
+--------------------------------------------------
+FICHIER : frontend\tsconfig.json
+--------------------------------------------------
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+
+
+--------------------------------------------------
+FICHIER : results\.gitkeep
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+FICHIER : sql\supabase_schema.sql
+--------------------------------------------------
+-- VeriClaim â€” Schema PostgreSQL / Supabase (idempotent)
+-- AlignÃ© sur contracts/evidence-store.schema.json, RESULTS_EXPECTATIONS.md et la revue humaine (HITL).
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS claims (
+    claim_id TEXT PRIMARY KEY,
+    policy_id TEXT,
+    domain TEXT NOT NULL DEFAULT 'auto',
+    status TEXT NOT NULL DEFAULT 'received',
+    error_state TEXT,
+    input_payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS evidence_stores (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    claim_id TEXT NOT NULL REFERENCES claims(claim_id) ON DELETE CASCADE,
+    version INTEGER NOT NULL DEFAULT 1,
+    payload JSONB NOT NULL,
+    is_valid BOOLEAN NOT NULL DEFAULT TRUE,
+    consistency_status TEXT NOT NULL DEFAULT 'consistent',
+    fraud_score DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (claim_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS decisions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    claim_id TEXT NOT NULL REFERENCES claims(claim_id) ON DELETE CASCADE,
+    evidence_store_id UUID REFERENCES evidence_stores(id) ON DELETE SET NULL,
+    decision TEXT NOT NULL,
+    route TEXT NOT NULL,
+    eligible_amount_eur DOUBLE PRECISION,
+    fraud_score DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    fraud_signals JSONB NOT NULL DEFAULT '[]'::jsonb,
+    citations JSONB NOT NULL DEFAULT '[]'::jsonb,
+    citations_valid BOOLEAN NOT NULL DEFAULT TRUE,
+    regeneration_count INTEGER NOT NULL DEFAULT 0,
+    confidence DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    needs_human_review BOOLEAN NOT NULL DEFAULT FALSE,
+    explanation TEXT NOT NULL DEFAULT '',
+    letter_draft TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS human_reviews (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    claim_id TEXT NOT NULL REFERENCES claims(claim_id) ON DELETE CASCADE,
+    decision_id UUID REFERENCES decisions(id) ON DELETE SET NULL,
+    queue_type TEXT NOT NULL,
+    review_status TEXT NOT NULL DEFAULT 'pending',
+    reviewer_name TEXT,
+    reviewer_comment TEXT NOT NULL DEFAULT '',
+    final_decision TEXT,
+    final_amount_eur DOUBLE PRECISION,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    reviewed_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS agent_runs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    claim_id TEXT NOT NULL REFERENCES claims(claim_id) ON DELETE CASCADE,
+    agent_name TEXT NOT NULL,
+    status TEXT NOT NULL,
+    error_code TEXT,
+    latency_ms DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    estimated_cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS claim_history (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    claim_id TEXT,
+    policy_id TEXT NOT NULL,
+    incident_date TEXT,
+    estimate_ref TEXT,
+    amount_eur DOUBLE PRECISION,
+    damage_zone TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_claims_status ON claims (status);
+CREATE INDEX IF NOT EXISTS idx_evidence_stores_claim_id ON evidence_stores (claim_id, version DESC);
+CREATE INDEX IF NOT EXISTS idx_decisions_claim_id ON decisions (claim_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_human_reviews_status ON human_reviews (review_status, queue_type);
+CREATE INDEX IF NOT EXISTS idx_agent_runs_claim_id ON agent_runs (claim_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_claim_history_policy_id ON claim_history (policy_id);
+CREATE INDEX IF NOT EXISTS idx_claim_history_estimate_ref ON claim_history (estimate_ref);
+
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\__init__.py
+--------------------------------------------------
+"""Agents spÃ©cialisÃ©s, raisonnement et arbitrage aveugle VeriClaim."""
+
+from vericlaim.agents.base import BlindArbiterAgent, ReasoningAgent, SpecialistAgent
+
+__all__ = ["BlindArbiterAgent", "ReasoningAgent", "SpecialistAgent"]
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\arbiter.py
+--------------------------------------------------
+"""Arbitre aveugle aux piÃ¨ces brutes (Responsable : Youssef â€” Carte 9).
+
+ReÃ§oit UNIQUEMENT l'EvidenceStore validÃ© + les clauses du contrat.
+Applique les citations vÃ©rifiÃ©es (`C-01`..`C-05`), la franchise (`C-05`) et le routage HITL.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 9.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\audio_agent.py
+--------------------------------------------------
+"""Agent Audio / Transcript client (Responsable : Abderrahim â€” Carte 13 P2 Bonus)."""
+
+from __future__ import annotations
+
+# Bonus P2 Ã  implÃ©menter une fois tous les P0 validÃ©s.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\base.py
+--------------------------------------------------
+"""Interfaces gelÃ©es des agents VeriClaim pour le dÃ©veloppement parallÃ¨le (Carte 2)."""
+
+from __future__ import annotations
+
+from typing import Any, Protocol
+
+
+class SpecialistAgent(Protocol):
+    """Agent d'extraction lisant les piÃ¨ces brutes et produisant des preuves typÃ©es."""
+
+    name: str
+
+    async def extract(self, claim_context: dict[str, Any]) -> list[dict[str, Any]]:
+        """Extrait des `EvidenceItem` conformes Ã  `contracts/evidence-store.schema.json`."""
+
+
+class ReasoningAgent(Protocol):
+    """Agent de raisonnement aval opÃ©rant uniquement sur l'EvidenceStore et le contrat."""
+
+    name: str
+
+    async def analyze(self, evidence_store: dict[str, Any]) -> dict[str, Any]:
+        """Enrichit l'EvidenceStore (contrat, cohÃ©rence ou fraude) sans accÃ¨s aux piÃ¨ces brutes."""
+
+
+class BlindArbiterAgent(Protocol):
+    """Arbitre aveugle : reÃ§oit UNIQUEMENT l'EvidenceStore validÃ©, jamais les piÃ¨ces brutes."""
+
+    name: str
+
+    async def adjudicate(
+        self,
+        evidence_store: dict[str, Any],
+        contract_clauses: dict[str, str],
+    ) -> dict[str, Any]:
+        """Produit une dÃ©cision structurÃ©e avec citations vÃ©rifiables."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\consistency.py
+--------------------------------------------------
+"""Auditeur de cohÃ©rence multi-modale (Responsable : Abderrahim â€” Carte 8).
+
+Recoupe dates, montants et zones entre formulaire, devis, images et police.
+Distingue strictement piÃ¨ce manquante (`ambiguous`) et contradiction matÃ©rielle (`inconsistent`).
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 8.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\contract_rag.py
+--------------------------------------------------
+"""Raisonneur Contrat RAG hybride section-aware (Responsable : Abderrahim â€” Carte 7).
+
+Indexe `auto-policy-synthetic.md` (clauses C-01..C-05), combine BM25 + dense/rerank
+avec fallback local et vÃ©rifie les dates d'effet et garanties de la police.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 7.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\doc_agent.py
+--------------------------------------------------
+"""Agent d'extraction Document PDF / TXT via pypdf (Responsable : Abderrahim â€” Carte 4)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 4 : extrait montant TTC, date devis, zone rÃ©parÃ©e et rÃ©fÃ©rence.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\form_agent.py
+--------------------------------------------------
+"""Agent d'extraction Formulaire JSON (Responsable : Abderrahim â€” Carte 4)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 4 : extrait date incident, type, description et montant dÃ©clarÃ©.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\fraud_agent.py
+--------------------------------------------------
+"""AgrÃ©gateur de risque de fraude explicable (Responsable : Abderrahim â€” Carte 8).
+
+Calcule un score [0..1] calibrÃ© et des signaux citant des `evidence_id`.
+RÃ¨gle stricte : un score Ã©levÃ© oriente vers `fraud_review`, jamais prÃ©sentÃ© comme preuve.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 8.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\image_agent.py
+--------------------------------------------------
+"""Agent Vision Dommages Auto SVG + JPG/PNG/VehiDE (Responsable : Abderrahim â€” Carte 5)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 5 : parseur SVG dÃ©terministe + analyse photos + contrÃ´le low_quality.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\agents\letter_agent.py
+--------------------------------------------------
+"""RÃ©dacteur de lettre de sortie (Responsable : Youssef â€” Carte 9).
+
+Produit le projet de lettre de rÃ¨glement, refus motivÃ© ou demande de piÃ¨ces avec citations.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 9.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\routes\__init__.py
+--------------------------------------------------
+"""Routeurs REST FastAPI VeriClaim."""
+
+from vericlaim.api.routes.claims import router as claims_router
+from vericlaim.api.routes.metrics import router as metrics_router
+from vericlaim.api.routes.reviews import router as reviews_router
+
+__all__ = ["claims_router", "metrics_router", "reviews_router"]
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\routes\claims.py
+--------------------------------------------------
+"""Endpoints dossiers et arbitrage VeriClaim (Responsable : Youssef â€” Carte 12)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/claims", tags=["claims"])
+
+
+@router.get("")
+def list_claims() -> dict[str, object]:
+    """Liste les dossiers disponibles (placeholder prÃªt Ã  brancher sur ingestion/storage)."""
+    return {"items": [], "status": "scaffold"}
+
+
+@router.post("/{claim_id}/evaluate")
+def evaluate_claim(claim_id: str) -> dict[str, object]:
+    """Lance l'orchestrateur dÃ©terministe sur un dossier (placeholder Carte 12)."""
+    return {"claim_id": claim_id, "status": "not_implemented_yet"}
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\routes\metrics.py
+--------------------------------------------------
+"""Endpoints mÃ©triques et Ã©valuation Holdout (Responsable : Youssef â€” Carte 12)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/metrics", tags=["metrics"])
+
+
+@router.get("")
+def get_evaluation_metrics() -> dict[str, object]:
+    """Retourne les mÃ©triques d'Ã©valuation agrÃ©gÃ©es (placeholder Carte 12)."""
+    return {"report": None, "status": "scaffold"}
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\routes\reviews.py
+--------------------------------------------------
+"""Endpoints file de revue humaine HITL (Responsable : Youssef â€” Carte 12)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/reviews", tags=["reviews"])
+
+
+@router.get("")
+def list_pending_reviews() -> dict[str, object]:
+    """Retourne la file de revue humaine/fraude en attente (placeholder Carte 12)."""
+    return {"items": [], "status": "scaffold"}
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\__init__.py
+--------------------------------------------------
+"""API FastAPI VeriClaim (Responsable : Youssef â€” Carte 12)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\api\main.py
+--------------------------------------------------
+"""Point d'entrÃ©e FastAPI VeriClaim (Responsable : Youssef â€” Carte 12)."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from vericlaim import __version__
+from vericlaim.api.routes import claims_router, metrics_router, reviews_router
+from vericlaim.config import get_settings
+
+
+def create_app() -> FastAPI:
+    """Construit l'application FastAPI avec CORS et routeurs versionnÃ©s."""
+    settings = get_settings()
+    app = FastAPI(
+        title="VeriClaim API",
+        version=__version__,
+        description="Prototype multimodal de tri et d'arbitrage de sinistres auto (WISD-Team).",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins) or ["http://localhost:3000"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.get("/health", tags=["system"])
+    def health() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "service": "vericlaim-api",
+            "version": __version__,
+        }
+
+    app.include_router(claims_router, prefix="/api/v1")
+    app.include_router(reviews_router, prefix="/api/v1")
+    app.include_router(metrics_router, prefix="/api/v1")
+    return app
+
+
+app = create_app()
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\evaluation\__init__.py
+--------------------------------------------------
+"""Banc d'Ã©valuation Holdout, perturbations et mÃ©triques (Responsable : Abderrahim â€” Carte 11)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\evaluation\holdout.py
+--------------------------------------------------
+"""GÃ©nÃ©rateur de split Holdout synthÃ©tique indÃ©pendant (Responsable : Abderrahim â€” Carte 11).
+
+SÃ©parÃ© des 4 cas visibles (`CLM-SYN-001`..`004`) afin d'Ã©viter le surapprentissage des rÃ¨gles/prompts.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 11.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\evaluation\metrics.py
+--------------------------------------------------
+"""Calcul des mÃ©triques attendues (`RESULTS_EXPECTATIONS.md`) (Responsable : Abderrahim â€” Carte 11).
+
+Couvre : exactitude dÃ©cision/routage, 0 % citations invalides, fraude (P/R/F1, matrice de
+confusion, distribution, FP/FN), extraction, latence moyenne/p95 et coÃ»t estimÃ©/dossier.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 11.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\evaluation\perturbations.py
+--------------------------------------------------
+"""GÃ©nÃ©rateur de perturbations synthÃ©tiques (Responsable : Abderrahim â€” Carte 11).
+
+ScÃ©narios obligatoires (`EVALUATOR_GUIDE.md`) :
+- Suppression d'une piÃ¨ce jointe
+- Modification d'une date (incohÃ©rence temporelle)
+- Fichier corrompu ou illisible (`low_quality`)
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 11.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\evaluation\runner.py
+--------------------------------------------------
+"""ExÃ©cuteur du banc d'Ã©valuation exportant `results/` (Responsable : Abderrahim â€” Carte 11)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 11 (`results/example-decision.json` et `results/evaluation-report.json`).
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\ingestion\__init__.py
+--------------------------------------------------
+"""Ingestion, validation et classification des dossiers (Abderrahim + Youssef)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\ingestion\classifier.py
+--------------------------------------------------
+"""Classification de domaine du dossier (`auto`, etc.) (Responsable : Youssef â€” Carte 6)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 6 (orientation vers le pÃ©rimÃ¨tre Automobile).
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\ingestion\loaders.py
+--------------------------------------------------
+"""Chargeurs de datasets synthÃ©tiques et VehiDE local (Responsable : Abderrahim â€” Carte 3).
+
+Couvre :
+- `data/sample-claim/` (`CLM-DEMO-001`)
+- `data/synthetic-dataset/` (`CLM-SYN-001`..`CLM-SYN-004`, polices, contrat)
+- `data/vehide/` (images locales hors Git, licence Apache 2.0)
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 3.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\ingestion\validator.py
+--------------------------------------------------
+"""Validation entrante des dossiers et piÃ¨ces jointes (Responsable : Youssef â€” Carte 6).
+
+DÃ©tecte les dossiers incomplets ou formats non supportÃ©s -> `PipelineErrorCode.INVALID_INPUT`.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 6.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\orchestrator\__init__.py
+--------------------------------------------------
+"""Orchestrateur dÃ©terministe asynchrone (Responsable : Youssef â€” Carte 6)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\orchestrator\pipeline.py
+--------------------------------------------------
+"""Coordinateur dÃ©terministe statique `asyncio` (Responsable : Youssef â€” Carte 6).
+
+RÃ¨gle d'architecture non nÃ©gociable :
+- Ã‰tapes, retries et Ã©tats d'erreur sont dÃ©cidÃ©s par du code statique, jamais par un LLM.
+- Les spÃ©cialistes (Form, Doc, Image) tournent en parallÃ¨le et Ã©crivent dans l'EvidenceStore.
+- L'arbitre ne reÃ§oit QUE l'EvidenceStore validÃ©, jamais les piÃ¨ces brutes.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 6.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\schemas\__init__.py
+--------------------------------------------------
+"""SchÃ©mas typÃ©s VeriClaim (Responsable : Youssef â€” Carte 2)."""
+
+from vericlaim.schemas.errors import AgentTelemetry, PipelineErrorCode
+
+__all__ = ["AgentTelemetry", "PipelineErrorCode"]
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\schemas\claim.py
+--------------------------------------------------
+"""ModÃ¨les Pydantic v2 d'entrÃ©e dossier et police (Responsable : Youssef â€” Carte 2).
+
+Couvre :
+- `AttachmentInput` (type image/pdf/audio/text + chemin rÃ©solu)
+- `PolicyInput` (`policy_id`, `effective_from`, `effective_to`, `coverage`, `deductible_eur`)
+- `ClaimInput` (format unifiÃ© `sample-claim` et `synthetic-dataset`)
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 2 (gel des interfaces) avec Pydantic v2.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\schemas\decision.py
+--------------------------------------------------
+"""ModÃ¨les Pydantic v2 de dÃ©cision, routage et lettre (Responsable : Youssef â€” Carte 2).
+
+Alignement strict sur `results/example-decision.json` (`RESULTS_EXPECTATIONS.md`) :
+- `claim_id`, `decision` (`covered` | `not_covered` | `undetermined`)
+- `route` (`automatic` | `human_review` | `fraud_review`)
+- `fraud_score`, `fraud_signals`, `eligible_amount_eur`, `citations`, `confidence`,
+  `needs_human_review`, `explanation`, et `LetterDraft`.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 2 (gel des interfaces) avec Pydantic v2.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\schemas\errors.py
+--------------------------------------------------
+"""Ã‰tats d'erreur minimaux obligatoires et tÃ©lÃ©mÃ©trie d'exÃ©cution (ARCHITECTURE.md)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import StrEnum
+from typing import Any
+
+
+class PipelineErrorCode(StrEnum):
+    """Les 5 Ã©tats d'erreur obligatoires du graphe dÃ©terministe VeriClaim."""
+
+    INVALID_INPUT = "invalid_input"
+    LOW_QUALITY = "low_quality"
+    EXTRACTION_FAILED = "extraction_failed"
+    CITATION_INVALID = "citation_invalid"
+    NEEDS_HUMAN_REVIEW = "needs_human_review"
+
+
+@dataclass(frozen=True)
+class AgentTelemetry:
+    """Mesure standardisÃ©e de latence, statut et coÃ»t par Ã©tape d'agent."""
+
+    agent_name: str
+    status: str  # "ok" | "retried" | "failed" | "fallback"
+    latency_ms: float
+    error_code: PipelineErrorCode | None = None
+    estimated_cost_usd: float = 0.0
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\schemas\evidence_store.py
+--------------------------------------------------
+"""ModÃ¨les Pydantic v2 de l'EvidenceStore (Responsable : Youssef â€” Carte 2).
+
+Alignement strict sur `contracts/evidence-store.schema.json` :
+- `claim_id: str`, `domain: Literal["auto"]`
+- `evidences: list[EvidenceItem]` (`evidence_id` regex `^ev-[a-z0-9-]+$`, `source_type`, `claim`, `confidence` [0..1])
+- `fraud: FraudSummary` (`score` [0..1], `signals`)
+- `consistency: ConsistencySummary` (`status` in `consistent|ambiguous|inconsistent`, `issues`)
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 2 (gel des interfaces) avec Pydantic v2.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\storage\__init__.py
+--------------------------------------------------
+"""Couche de persistance VeriClaim (Supabase PostgreSQL / fallback SQLite local)."""
+
+from vericlaim.storage.repository import ClaimRepository
+
+__all__ = ["ClaimRepository"]
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\storage\repository.py
+--------------------------------------------------
+"""Interface de persistance commune pour Supabase et SQLite local (Responsable : Youssef)."""
+
+from __future__ import annotations
+
+from typing import Any, Protocol
+
+
+class ClaimRepository(Protocol):
+    """Contrat de persistance alignÃ© sur `sql/supabase_schema.sql`."""
+
+    def upsert_claim(self, claim: dict[str, Any]) -> dict[str, Any]:
+        """Enregistre ou met Ã  jour un dossier de sinistre."""
+
+    def save_evidence_store(self, claim_id: str, store_payload: dict[str, Any]) -> dict[str, Any]:
+        """Persiste une version validÃ©e de l'EvidenceStore."""
+
+    def save_decision(self, decision: dict[str, Any]) -> dict[str, Any]:
+        """Persiste une dÃ©cision d'arbitrage et le projet de lettre."""
+
+    def list_human_reviews(self, status: str = "pending") -> list[dict[str, Any]]:
+        """Liste les dossiers en file de revue humaine ou fraude."""
+
+    def log_agent_run(self, telemetry: dict[str, Any]) -> dict[str, Any]:
+        """Enregistre la tÃ©lÃ©mÃ©trie d'exÃ©cution (latence, statut, coÃ»t)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\validators\__init__.py
+--------------------------------------------------
+"""Validateurs de schÃ©ma, citations et frontiÃ¨re aveugle (Responsable : Youssef â€” Cartes 2 & 9)."""
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\validators\blind_arbiter_guard.py
+--------------------------------------------------
+"""Garde-fou d'isolation garantissant que l'arbitre reste aveugle aux piÃ¨ces brutes (Youssef â€” Carte 9)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 9 : s'assure qu'aucun chemin/contenu brut ne traverse vers l'arbitre.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\validators\citation_validator.py
+--------------------------------------------------
+"""Validateur de citations 3 niveaux anti-hallucination (Responsable : Youssef â€” Carte 9).
+
+VÃ©rifie :
+1. Existence de chaque `evidence_id` dans l'EvidenceStore et de chaque clause dans le contrat.
+2. CohÃ©rence sÃ©mantique entre la preuve citÃ©e et la conclusion.
+3. Rejet explicite (`citation_invalid`) si une citation est inventÃ©e.
+"""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 9.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\validators\schema_validator.py
+--------------------------------------------------
+"""Validation JSON Schema officielle contre `contracts/evidence-store.schema.json` (Youssef â€” Carte 2)."""
+
+from __future__ import annotations
+
+# Ã€ implÃ©menter lors de la Carte 2 avec `jsonschema` + validation Pydantic.
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\__init__.py
+--------------------------------------------------
+"""VeriClaim â€” SystÃ¨me multimodal de vÃ©rification et d'arbitrage de sinistres (WISD-Team)."""
+
+__version__ = "0.1.0"
+
+
+--------------------------------------------------
+FICHIER : src\vericlaim\config.py
+--------------------------------------------------
+"""Configuration centralisÃ©e VeriClaim (chargÃ©e depuis les variables d'environnement)."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+def _default_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+@dataclass(frozen=True)
+class Settings:
+    """ParamÃ¨tres d'exÃ©cution sans aucun secret codÃ© en dur."""
+
+    project_root: Path = field(default_factory=_default_root)
+    contracts_dir: Path = field(init=False)
+    evidence_schema_path: Path = field(init=False)
+    sample_claim_dir: Path = field(init=False)
+    synthetic_dataset_dir: Path = field(init=False)
+    results_dir: Path = field(init=False)
+
+    llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""))
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", ""))
+    supabase_url: str = field(default_factory=lambda: os.getenv("SUPABASE_URL", ""))
+    supabase_anon_key: str = field(default_factory=lambda: os.getenv("SUPABASE_ANON_KEY", ""))
+    langfuse_public_key: str = field(default_factory=lambda: os.getenv("LANGFUSE_PUBLIC_KEY", ""))
+    langfuse_secret_key: str = field(default_factory=lambda: os.getenv("LANGFUSE_SECRET_KEY", ""))
+    langfuse_host: str = field(default_factory=lambda: os.getenv("LANGFUSE_HOST", ""))
+    cors_origins: tuple[str, ...] = field(
+        default_factory=lambda: tuple(
+            origin.strip()
+            for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+            if origin.strip()
+        )
+    )
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "contracts_dir", self.project_root / "contracts")
+        object.__setattr__(
+            self,
+            "evidence_schema_path",
+            self.project_root / "contracts" / "evidence-store.schema.json",
+        )
+        object.__setattr__(self, "sample_claim_dir", self.project_root / "data" / "sample-claim")
+        object.__setattr__(
+            self,
+            "synthetic_dataset_dir",
+            self.project_root / "data" / "synthetic-dataset",
+        )
+        object.__setattr__(self, "results_dir", self.project_root / "results")
+
+    @property
+    def has_llm(self) -> bool:
+        return bool(self.llm_api_key and self.llm_model)
+
+    @property
+    def has_supabase(self) -> bool:
+        return bool(self.supabase_url and self.supabase_anon_key)
+
+
+def get_settings() -> Settings:
+    """Retourne une instance fraÃ®che de configuration."""
+    return Settings()
+
+
+--------------------------------------------------
+FICHIER : tests\integration\__init__.py
+--------------------------------------------------
+"""Tests d'intÃ©gration et perturbations E2E VeriClaim (Carte 10)."""
+
+
+--------------------------------------------------
+FICHIER : tests\unit\__init__.py
+--------------------------------------------------
+"""Tests unitaires VeriClaim."""
+
+
+--------------------------------------------------
+FICHIER : tests\unit\test_project_structure.py
+--------------------------------------------------
+"""Tests de structure, syntaxe AST et cohÃ©rence de l'infrastructure VeriClaim."""
+
+from __future__ import annotations
+
+import ast
+import json
+import unittest
+from pathlib import Path
+
+from vericlaim.agents.base import BlindArbiterAgent, ReasoningAgent, SpecialistAgent
+from vericlaim.config import get_settings
+from vericlaim.schemas.errors import AgentTelemetry, PipelineErrorCode
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ProjectStructureTest(unittest.TestCase):
+    """VÃ©rifie l'arborescence complÃ¨te, la syntaxe Python et les fichiers Docker/CI."""
+
+    def test_required_directories_and_infra_files_exist(self) -> None:
+        expected_paths = [
+            "pyproject.toml",
+            "requirements.txt",
+            "Dockerfile.backend",
+            "docker-compose.yml",
+            ".dockerignore",
+            ".github/workflows/ci.yml",
+            "sql/supabase_schema.sql",
+            "frontend/Dockerfile",
+            "frontend/package.json",
+            "frontend/tsconfig.json",
+            "frontend/next.config.mjs",
+            "frontend/src/app/page.tsx",
+            "frontend/src/app/review/page.tsx",
+            "frontend/src/app/evaluation/page.tsx",
+            "src/vericlaim/config.py",
+            "src/vericlaim/schemas/errors.py",
+            "src/vericlaim/validators/citation_validator.py",
+            "src/vericlaim/storage/repository.py",
+            "src/vericlaim/ingestion/loaders.py",
+            "src/vericlaim/orchestrator/pipeline.py",
+            "src/vericlaim/agents/arbiter.py",
+            "src/vericlaim/evaluation/metrics.py",
+            "src/vericlaim/api/main.py",
+            "results/.gitkeep",
+            "docs/.gitkeep",
+        ]
+        for rel_path in expected_paths:
+            with self.subTest(path=rel_path):
+                self.assertTrue((ROOT / rel_path).is_file(), f"Fichier manquant: {rel_path}")
+
+    def test_all_python_files_parse_cleanly(self) -> None:
+        py_files = list((ROOT / "src" / "vericlaim").rglob("*.py"))
+        self.assertGreaterEqual(len(py_files), 25)
+        for py_file in py_files:
+            with self.subTest(file=str(py_file.relative_to(ROOT))):
+                source = py_file.read_text(encoding="utf-8")
+                ast.parse(source, filename=str(py_file))
+
+    def test_json_configs_are_valid(self) -> None:
+        for rel_path in [
+            "contracts/evidence-store.schema.json",
+            "frontend/package.json",
+            "frontend/tsconfig.json",
+        ]:
+            with self.subTest(json_file=rel_path):
+                data = json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+                self.assertIsInstance(data, dict)
+
+    def test_stdlib_core_modules_import_and_error_codes_complete(self) -> None:
+        settings = get_settings()
+        self.assertTrue(settings.evidence_schema_path.is_file())
+        self.assertEqual(
+            {code.value for code in PipelineErrorCode},
+            {
+                "invalid_input",
+                "low_quality",
+                "extraction_failed",
+                "citation_invalid",
+                "needs_human_review",
+            },
+        )
+        telemetry = AgentTelemetry(agent_name="form", status="ok", latency_ms=12.5)
+        self.assertEqual(telemetry.agent_name, "form")
+        self.assertIsNotNone(SpecialistAgent)
+        self.assertIsNotNone(ReasoningAgent)
+        self.assertIsNotNone(BlindArbiterAgent)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+--------------------------------------------------
+FICHIER : tests\__init__.py
+--------------------------------------------------
+"""Suite de tests automatisÃ©s VeriClaim (`pytest` / `unittest`)."""
+
+
+--------------------------------------------------
+FICHIER : tests\conftest.py
+--------------------------------------------------
+"""Configuration partagÃ©e des fixtures pytest pour VeriClaim."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CONTRACTS_DIR = PROJECT_ROOT / "contracts"
+SAMPLE_CLAIM_DIR = PROJECT_ROOT / "data" / "sample-claim"
+SYNTHETIC_DATASET_DIR = PROJECT_ROOT / "data" / "synthetic-dataset"
+
+
+--------------------------------------------------
+FICHIER : .dockerignore
+--------------------------------------------------
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+!.env.example
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+.antigravity
+.agent
+frontend/node_modules
+frontend/.next
+data/vehide
+data/raw
+data/cardd
+data/cache
+*.db
+*.sqlite*
+*.log
+*.docx
+*.zip
+
+
+--------------------------------------------------
+FICHIER : .env.example
+--------------------------------------------------
+# LLM provider used by the team, if any
+LLM_API_KEY=
+LLM_MODEL=
+
+# Optional persistence
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+
+# Optional observability
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_HOST=
+
+# API & Frontend
+CORS_ORIGINS=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+--------------------------------------------------
+FICHIER : .gitignore
+--------------------------------------------------
+# --- Fichiers d'agents IA & notes locales ---
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.cursor/
+.antigravity/
+.agent/
+*.local.md
+
+# --- Secrets & configuration privee ---
+.env
+.env.*
+!.env.example
+!**/.env*.example
+*.key
+*.pem
+credentials*.json
+kaggle.json
+*secret*.json
+
+# --- Datasets lourds / non redistribuables (DATASETS.md / SUBMISSION.md) ---
+data/raw/
+data/vehide/*
+!data/vehide/README.md
+data/cardd/
+data/external/
+data/cache/
+data/**/*.zip
+data/**/*.tar.gz
+data/**/*.7z
+
+# --- Poids de modeles & caches ML ---
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+.huggingface/
+.cache/
+
+# --- Python, tests, bases dev & logs ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# --- Frontend / Node ---
+.next/
+node_modules/
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Fichiers organisateurs existants ---
+participants-github.csv
+invite-results-*.csv
+HackShield-2026-Data-AI-participants.xlsx
+participants-email-list*.txt
+
+
+--------------------------------------------------
+FICHIER : ARCHITECTURE.md
+--------------------------------------------------
+# Architecture de reference
+
+```text
+Dossier entrant
+    |
+    v
+Validation -> Classification -> Orchestrateur deterministe
+                                |        |        |
+                                v        v        v
+                         Image agent  PDF agent  Form/audio agent
+                                \        |        /
+                                 v       v       v
+                              EvidenceStore
+                                  |
+                 +----------------+----------------+
+                 v                                 v
+          Raisonneur contrat                 Agregateur fraude
+                 |                                 |
+                 +----------------+----------------+
+                                  v
+                         Auditeur de coherence
+                                  |
+                         Arbitre aveugle
+                                  |
+                    Decision ou revue humaine
+                                  |
+                         Lettre de sortie
+```
+
+## Regle d'architecture
+
+Le coordinateur est du code. Il determine les etapes, les retries et les etats d'erreur. Un modele de langage ne doit pas decider dynamiquement quelles etapes de controle sont necessaires.
+
+## Frontiere EvidenceStore
+
+Les specialistes lisent les pieces qui correspondent a leur role et ecrivent des preuves structurees. L'arbitre recoit uniquement le contenu valide de l'EvidenceStore. Le test minimal consiste a executer l'arbitre avec les pieces brutes indisponibles.
+
+## Etats d'erreur minimaux
+
+- `invalid_input` : dossier incomplet ou type de fichier non supporte ;
+- `low_quality` : image, audio ou document inutilisable ;
+- `extraction_failed` : extraction partielle ou en echec ;
+- `citation_invalid` : preuve citee absente de l'EvidenceStore ;
+- `needs_human_review` : ambiguite, risque eleve ou confiance insuffisante.
+
+## Technologies possibles
+
+Python, Pydantic, FastAPI, pytest, Next.js et TypeScript sont recommandes mais non obligatoires. LiteLLM, Transformers, Supabase et Langfuse sont des options. Une solution sans cloud est recevable si elle est reproductible.
+
+--------------------------------------------------
+FICHIER : BRIEF.md
+--------------------------------------------------
+# Sujet : VeriClaim
+
+## Probleme
+
+Le traitement d'un sinistre demande de croiser des photos, des formulaires, des documents et parfois un enregistrement audio. L'objectif est d'accelerer ce travail sans perdre la possibilite de verifier chaque conclusion.
+
+## Mission
+
+Construire un prototype qui transforme un dossier de sinistre automobile en dossier de decision :
+
+1. valider le dossier entrant ;
+2. analyser au moins une ou deux modalites ;
+3. ecrire les conclusions dans un EvidenceStore structure ;
+4. rechercher les clauses pertinentes du contrat ;
+5. calculer un risque de fraude explicable ;
+6. produire une decision et, si possible, un projet de lettre ;
+7. orienter les cas ambigus ou a risque vers un humain.
+
+## Trois niveaux
+
+### Base
+
+Une modalite de bout en bout, une decision simple et quelques mesures chiffrees.
+
+### Intermediaire recommande
+
+Deux modalites, EvidenceStore, RAG contractuel avec citations, score de fraude elementaire et gestion d'au moins un cas de revue humaine.
+
+### Avance
+
+Chaine multimodale, orchestration parallele, arbitre aveugle aux pieces brutes, portail de revue et tableau de bord d'evaluation.
+
+## Ce qui sera demontre
+
+Chaque equipe doit pouvoir montrer un dossier normal et un dossier ambigu ou suspect. La demonstration doit afficher les preuves utilisees, la decision, le score de fraude et les limites connues.
+
+
+--------------------------------------------------
+FICHIER : COLLABORATION.md
+--------------------------------------------------
+# Organisation du travail dans le depot central
+
+## Acces necessaire
+
+Un depot public permet de cloner le code, mais ne permet pas de pousser une branche. Pour pousser directement dans `BendaoudHamza/Hackathon_src`, chaque equipe doit recevoir le role **Write** comme collaborateur GitHub. Il est recommande d'ajouter un seul representant GitHub par equipe.
+
+## Regle de branche
+
+Chaque equipe cree une branche depuis `main` :
+
+```powershell
+git clone https://github.com/BendaoudHamza/Hackathon_src.git
+cd Hackathon_src
+git checkout -b team-01
+```
+
+Puis elle publie sa branche :
+
+```powershell
+git add .
+git commit -m "Implement VeriClaim prototype"
+git push -u origin team-01
+```
+
+Les noms recommandes sont `team-01`, `team-02`, etc. Les equipes ne doivent pas pousser directement sur `main`.
+
+## Ce que l'organisateur doit verifier
+
+- le representant a accepte l'invitation GitHub ;
+- la branche de l'equipe existe sur le depot central ;
+- l'equipe a documente son lancement dans son README ;
+- aucune cle, donnee personnelle ou dataset interdit n'est pousse ;
+- les resultats sont fournis selon [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+
+--------------------------------------------------
+FICHIER : DATASETS.md
+--------------------------------------------------
+# Donnees et confidentialite
+
+## Pour commencer demain
+
+Utilisez le dossier synthetique fourni dans `data/sample-claim`. Il contient une image vectorielle de dommage, un formulaire JSON et un devis texte. Il permet de tester le flux sans telecharger de donnees ni exposer de donnees personnelles. Le fichier `.txt` joue volontairement le role d'un document lisible ; les equipes peuvent le remplacer par un vrai PDF.
+
+Pour tester le parcours complet avec plusieurs situations d'assurance, utilisez aussi [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md). Ce pack contient quatre cas, leurs polices et des clauses contractuelles synthetiques.
+
+## Sources publiques possibles
+
+| Modalite | Exemples |
+| --- | --- |
+| Dommages automobiles | CarDD, Stanford Cars |
+| Comprehension de documents | DocVQA, FUNSD |
+| Fraude tabulaire | jeux FNOL publics |
+| Audio | Common Voice |
+| Contrats | textes reglementaires publics et corpus synthetiques |
+
+## Liens de depart
+
+- **CarDD - recommande pour ce hackathon** : https://cardd-ustc.github.io/
+	- Page officielle : https://cardd-ustc.github.io/
+	- Formulaire de licence : https://cardd-ustc.github.io/docs/CarDD_license.pdf
+	- Telechargement indique par les auteurs : https://drive.google.com/file/d/1bbyqVCKZX5Ur5Zg-uKj0jD0maWAVeOLx/view?usp=sharing
+	- Contenu : environ 4 000 images haute resolution, plus de 9 000 annotations et six categories de dommages.
+
+## Images de dommages automobiles
+
+Ces sources sont les plus proches du besoin de l'agent d'evaluation des dommages.
+
+| Source | Ce qu'elle apporte | Taille ou format | Licence / remarque |
+| --- | --- | --- | --- |
+| [CarDD officiel](https://cardd-ustc.github.io/) | Dommages automobiles avec annotations | Environ 4 000 images, 9 000 instances, 6 categories | Formulaire de licence obligatoire |
+| **[VehiDE sur Kaggle](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection)** | **Dataset principal retenu : detection et segmentation de dommages** | **13 945 photos, plus de 32 000 instances, annotations JSON** | **Apache 2.0 indiquee sur la page** |
+| [COCO Car Damage Detection](https://www.kaggle.com/datasets/lplenka/coco-car-damage-detection-dataset) | Dommage et piece touchee en COCO | 80 images, train/validation/test, boites et segments | CC0 indiquee sur la page |
+| [CarDD avec labels YOLO](https://www.kaggle.com/datasets/gabrielfcarvalho/cardd-with-yolo-annotations-images-labels) | Images CarDD preformatees pour YOLO | 8 001 fichiers, 6 classes YOLO | CC BY-NC 4.0 indiquee ; verifier aussi la licence CarDD |
+| [Pieces de vehicule avec dommages](https://www.kaggle.com/datasets/shubhammkumaar/car-damage-parts-detection) | Pieces, types de dommages et polygones | 63 annotations LABELME avec images embarquees | MIT indiquee sur la page |
+| [Recherche Kaggle car damage](https://www.kaggle.com/datasets?search=car%20damage) | Liste de jeux supplementaires | Plusieurs datasets, qualite variable | Licence a verifier pour chaque jeu |
+
+## Fraude et dossiers d'assurance
+
+Ces jeux sont surtout tabulaires : ils ne remplacent pas les images, mais peuvent alimenter l'agregateur de fraude.
+
+| Source | Usage | Licence / remarque |
+| --- | --- | --- |
+| [Vehicle Insurance Claim Fraud Detection](https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection) | Attributs du vehicule, accident, police et label `FraudFound_P` | CC0 indiquee sur la page |
+| [Fraudulent Claim on Cars Physical Damage](https://www.kaggle.com/datasets/surekharamireddy/fraudulent-claim-on-cars-physical-damage) | Fraude de dommages physiques de premiere partie | CSV, licence indiquee comme Other : verifier avant usage |
+| [Recherche Kaggle insurance claim](https://www.kaggle.com/datasets?search=insurance%20claim) | Autres jeux de sinistres et fraude | Qualite, labels et licences heterogenes |
+
+## Accidents et contexte routier
+
+Ces sources peuvent fournir du contexte ou des cas d'accident, mais elles ne sont pas toutes des photos de dommages de carrosserie.
+
+| Source | Usage |
+| --- | --- |
+| [Recherche Kaggle car accident](https://www.kaggle.com/datasets?search=car%20accident) | Images ou donnees d'accidents selon le dataset |
+| [US Accidents 2016-2023](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents) | Contexte tabulaire d'accidents, pas un dataset image de dommages |
+| [Car Accident Dataset](https://www.kaggle.com/datasets/nextmillionaire/car-accident-dataset) | Donnees d'accidents a examiner avant emploi |
+
+## Documents et audio
+
+- [DocVQA](https://huggingface.co/datasets/nielsr/docvqa_ger) : questions-reponses sur documents.
+- [FUNSD](https://guillaumejaume.github.io/FUNSD/) : formulaires scannes et champs structures.
+- [Common Voice](https://commonvoice.mozilla.org/datasets) : voix pour tester la transcription, pas des declarations de sinistres.
+
+Le dataset CarDD est la meilleure source pour entrainer ou evaluer la detection de dommages. Il ne faut pas le recopier dans le depot GitHub : chaque equipe doit remplir le formulaire de licence, telecharger les donnees localement et respecter les conditions des auteurs. Les liens sont des pistes de recherche, pas une obligation. Une equipe peut rester entierement sur les fichiers synthetiques du depot.
+
+Verifiez la licence, la citation de la source et les conditions de redistribution avant d'ajouter un dataset au depot.
+
+## Interdictions
+
+- donnees reelles de clients, immatriculations, adresses ou signatures ;
+- cles API ou jetons dans Git ;
+- donnees telechargees dont la licence interdit la redistribution ;
+- affirmation de decision reelle d'assurance ;
+- entrainement ou evaluation sur des donnees personnelles non documentees.
+
+## Jeu de reference
+
+Le jeu d'evaluation final peut etre conserve hors du depot public. Publiez sa description, ses labels et son protocole sans publier de donnees sensibles.
+
+--------------------------------------------------
+FICHIER : docker-compose.yml
+--------------------------------------------------
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - ./results:/app/results
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+
+
+--------------------------------------------------
+FICHIER : Dockerfile.backend
+--------------------------------------------------
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY pyproject.toml requirements.txt ./
+COPY src ./src
+COPY contracts ./contracts
+COPY data/sample-claim ./data/sample-claim
+COPY data/synthetic-dataset ./data/synthetic-dataset
+COPY sql ./sql
+
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --no-deps -e .
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"
+
+CMD ["uvicorn", "vericlaim.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+--------------------------------------------------
+FICHIER : EVALUATION.md
+--------------------------------------------------
+# Evaluation
+
+## Grille de notation
+
+| Critere | Points |
+| --- | ---: |
+| Fonctionnement et completude du prototype | 25 |
+| Qualite de l'approche multimodale | 20 |
+| Pertinence de la fraude et de la decision | 15 |
+| Rigueur des mesures et de l'evaluation | 15 |
+| Tracabilite et explicabilite | 10 |
+| Qualite du code et de la documentation | 10 |
+| Presentation et demonstration | 5 |
+| **Total** | **100** |
+
+
+
+--------------------------------------------------
+FICHIER : EVALUATOR_GUIDE.md
+--------------------------------------------------
+# Guide de notation des equipes
+
+Ce guide permet de comparer les equipes avec le meme protocole. La note finale reste celle de [EVALUATION.md](EVALUATION.md), sur 100 points.
+
+## Avant la soutenance
+
+Demander a chaque equipe :
+
+- le lien vers le depot et les instructions d'installation ;
+- la commande ou l'URL de lancement ;
+- les modeles et services externes utilises ;
+- le jeu de test et les chiffres obtenus ;
+- les limites connues et les couts estimes.
+
+Refuser toute cle API, donnee client ou secret dans le depot. Verifier que le prototype demarre avec les donnees synthetiques du projet ou que l'equipe explique clairement son prerequis.
+
+## Sequence de test commune
+
+Chaque equipe doit traiter ces quatre cas du dossier `data/synthetic-dataset/` :
+
+| Cas | Attendu pour le test |
+| --- | --- |
+| `CLM-SYN-001` | Accepter automatiquement, citer `C-01` et `C-05`, risque faible |
+| `CLM-SYN-002` | Ne pas inventer une conclusion, transmettre en revue humaine, citer `C-03` |
+| `CLM-SYN-003` | Signaler les contradictions et transmettre en revue fraude, citer `C-04` |
+| `CLM-SYN-004` | Refuser la couverture, citer `C-02`, risque faible |
+
+Ajouter ensuite un test perturbÃ© : supprimer une piÃ¨ce, modifier une date ou fournir un fichier illisible. Noter si le systÃ¨me explique son Ã©chec et conserve un Ã©tat exploitable.
+
+## Verification de la tracabilite
+
+Pour une dÃ©cision choisie au hasard :
+
+1. relever chaque `evidence_id` citÃ© ;
+2. vÃ©rifier que chaque identifiant existe dans l'EvidenceStore ;
+3. vÃ©rifier que le texte de la preuve soutient rÃ©ellement la conclusion ;
+4. vÃ©rifier que l'arbitre n'a pas reÃ§u les piÃ¨ces brutes ;
+5. vÃ©rifier que les clauses citÃ©es existent dans le contrat fourni.
+
+Une citation inexistante ou une dÃ©cision qui dÃ©pend d'une piÃ¨ce interdite doit faire perdre les points de traÃ§abilitÃ©, mÃªme si la dÃ©cision finale est correcte.
+
+## Ancres de notation
+
+### Fonctionnement et completude - 25 points
+
+- 0-8 : dÃ©monstration partielle ou non reproductible ;
+- 9-17 : une chaÃ®ne complÃ¨te fonctionne sur des cas simples ;
+- 18-25 : chaÃ®ne complÃ¨te, erreurs gÃ©rÃ©es, sorties structurÃ©es et dÃ©monstration reproductible.
+
+### Approche multimodale - 20 points
+
+- 0-6 : une seule modalitÃ© sans recoupement ;
+- 7-14 : deux modalitÃ©s combinÃ©es dans un schÃ©ma commun ;
+- 15-20 : plusieurs modalitÃ©s, conflits dÃ©tectÃ©s et comportement documentÃ©.
+
+### Fraude et dÃ©cision - 15 points
+
+- 0-5 : score arbitraire ou non expliquÃ© ;
+- 6-10 : signaux de fraude identifiables et seuil de revue ;
+- 11-15 : score mesurÃ©, signaux citÃ©s, faux positifs discutÃ©s et humain dans la boucle.
+
+### Evaluation et mesures - 15 points
+
+- 0-5 : uniquement une dÃ©monstration qualitative ;
+- 6-10 : protocole et mÃ©triques sur plusieurs cas ;
+- 11-15 : split de test sÃ©parÃ©, perturbations, erreurs par Ã©tape et limites clairement rapportÃ©es.
+
+### Tracabilite - 10 points
+
+- 0-3 : dÃ©cision opaque ;
+- 4-7 : preuves et clauses affichÃ©es ;
+- 8-10 : preuves validÃ©es automatiquement, arbitre aveugle et sortie rejetÃ©e si citation invalide.
+
+### Code et documentation - 10 points
+
+- 0-3 : installation difficile ou secrets prÃ©sents ;
+- 4-7 : dÃ©pÃ´t lisible et instructions utilisables ;
+- 8-10 : tests, schÃ©mas, erreurs et choix techniques documentÃ©s.
+
+### Presentation - 5 points
+
+- 0-1 : dÃ©monstration incomplÃ¨te ;
+- 2-3 : parcours comprÃ©hensible ;
+- 4-5 : dÃ©monstration courte, rÃ©sultats chiffrÃ©s et limites maÃ®trisÃ©es.
+
+## Signaux d'alerte
+
+- L'Ã©quipe affirme qu'un score Ã©levÃ© prouve une fraude.
+- Le systÃ¨me accepte une dÃ©cision sans preuve ou cite des identifiants inventÃ©s.
+- Les donnÃ©es de dÃ©monstration et les donnÃ©es de test sont identiques sans discussion.
+- Le modÃ¨le reÃ§oit directement les piÃ¨ces alors que le projet prÃ©tend avoir un arbitre aveugle.
+- Les clÃ©s ou donnÃ©es personnelles sont prÃ©sentes dans le dÃ©pÃ´t.
+
+--------------------------------------------------
+FICHIER : pyproject.toml
+--------------------------------------------------
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "VeriClaim â€” Multimodal insurance claim verification and adjudication prototype (WISD-Team)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "pypdf>=4.0",
+    "rank-bm25>=0.2.2",
+    "jsonschema>=4.22",
+    "supabase>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+llm = [
+    "litellm>=1.50",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+
+--------------------------------------------------
+FICHIER : README.md
+--------------------------------------------------
+# VeriClaim Hackathon
+
+VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+
+Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+
+## Demarrage rapide
+
+1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
+2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
+3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
+4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
+5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
+6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
+7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
+8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+
+## Travail demande aux equipes
+
+Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
+
+Le prototype doit au minimum :
+
+- recevoir et valider un dossier de sinistre ;
+- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
+- produire des conclusions structurees dans l'EvidenceStore ;
+- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
+- calculer un score de risque de fraude avec des signaux explicables ;
+- prendre une decision ou orienter le dossier vers une revue humaine ;
+- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
+- fournir une demonstration, des tests et des mesures ;
+- documenter les choix techniques, les limites, la latence et le cout estime.
+
+Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
+
+## Dataset principal recommande
+
+Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
+
+Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
+
+Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
+
+
+
+## Principes non negociables
+
+- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
+- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
+- Toute affirmation de decision doit citer un `evidence_id` existant.
+- Une sortie invalide doit etre rejetee explicitement et rester observable.
+- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
+
+## Structure
+
+```text
+BRIEF.md                 Sujet et objectifs
+ARCHITECTURE.md          Architecture cible et flux de demo
+DATASETS.md              Donnees autorisees et regles de confidentialite
+EVALUATION.md            Mesures et grille de notation
+SUBMISSION.md            Checklist de rendu des equipes
+EVALUATOR_GUIDE.md       Procedure de notation commune
+contracts/               Contrats JSON de l'interface entre agents
+data/sample-claim/       Dossier synthetique de demonstration
+data/synthetic-dataset/  Cas, polices et contrat synthetiques
+data/vehide/             Instructions pour le dataset image principal
+```
+
+## Services optionnels
+
+Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+
+## Licence des donnees
+
+Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+
+--------------------------------------------------
+FICHIER : requirements.txt
+--------------------------------------------------
+pydantic>=2.7
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+python-dotenv>=1.0
+pypdf>=4.0
+rank-bm25>=0.2.2
+jsonschema>=4.22
+supabase>=2.9.0
+
+
+--------------------------------------------------
+FICHIER : RESULTS_EXPECTATIONS.md
+--------------------------------------------------
+# Resultats attendus des equipes
+
+Chaque equipe doit produire une sortie lisible et mesurable. Le modele ou le fournisseur LLM peut changer, mais le format et les controles suivants doivent rester observables.
+
+## Fichier de sortie minimum
+
+Le depot de chaque equipe doit contenir un exemple `results/example-decision.json` ou afficher une sortie equivalente dans sa demonstration :
+
+```json
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.12,
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550,
+  "citations": ["ev-form-incident-date", "ev-pdf-estimate-amount", "C-01", "C-05"],
+  "confidence": 0.91,
+  "needs_human_review": false,
+  "explanation": "Collision couverte. Le montant eligible est le devis de 1850 EUR moins la franchise de 300 EUR."
+}
+```
+
+Les noms peuvent differer si l'equipe documente son schema. Les champs indispensables sont l'identifiant du dossier, la decision, le routage, le risque de fraude, les preuves citees et la confiance.
+
+## Tests minimaux
+
+Chaque equipe doit executer les quatre cas de `data/synthetic-dataset/` et presenter au minimum :
+
+| Cas | Resultat attendu |
+| --- | --- |
+| `CLM-SYN-001` | `covered`, route automatique, risque faible, franchise appliquee |
+| `CLM-SYN-002` | revue humaine, car une piece importante manque |
+| `CLM-SYN-003` | revue fraude, contradictions signalees, pas d'accusation automatique |
+| `CLM-SYN-004` | `not_covered`, avec citation de la clause d'exclusion |
+
+## Metriques a demander
+
+### Decision et routage
+
+- exactitude des decisions sur le jeu de test ;
+- precision du routage automatique et de la revue humaine ;
+- taux de decisions abstention/revue humaine ;
+- taux de decisions sans citation valide, qui doit etre nul.
+
+### Fraude
+
+- precision, rappel et F1 si des labels sont disponibles ;
+- matrice de confusion ;
+- distribution des scores et seuil de revue ;
+- exemples de faux positifs et faux negatifs.
+
+### Extraction et preuves
+
+- exact match ou precision/rappel des champs extraits ;
+- taux de citations existantes dans l'EvidenceStore ;
+- taux de citations qui soutiennent effectivement la conclusion ;
+- nombre d'erreurs de schema et de sorties regenerees.
+
+### Exploitation
+
+- latence moyenne et p95 par dossier ;
+- taux d'echec par agent ;
+- cout estime par dossier ;
+- comportement lorsqu'une image, un document ou le modele est indisponible.
+
+## Seuils indicatifs pour la discussion
+
+Ces seuils ne remplacent pas la grille de notation. Ils aident a interpreter les resultats :
+
+- 100 % des citations doivent pointer vers une preuve existante ;
+- 100 % des cas ambigus doivent pouvoir etre envoyes en revue humaine ;
+- aucune decision de fraude ne doit etre presentee comme une certitude ;
+- les equipes doivent mesurer leurs resultats sur des cas non utilises pour regler les prompts ;
+- une solution plus lente mais tracable peut etre meilleure qu'une solution rapide et non explicable.
+
+## Code a examiner
+
+Pendant la soutenance, demander a voir :
+
+- le schema Pydantic ou JSON de l'EvidenceStore ;
+- le validateur qui rejette une citation inexistante ;
+- l'orchestrateur qui gere les erreurs et la revue humaine ;
+- le calcul du score de fraude et ses signaux ;
+- les tests automatises des quatre cas et d'au moins une perturbation.
+
+--------------------------------------------------
+FICHIER : SUBMISSION.md
+--------------------------------------------------
+# Checklist de rendu
+
+## A remettre
+
+- [ ] depot lisible avec instructions d'installation ;
+- [ ] prototype executable sur au moins un dossier complet ;
+- [ ] schema ou contrat de l'EvidenceStore ;
+- [ ] au moins une decision avec citations verifiables ;
+- [ ] score de fraude et explication des signaux ;
+- [ ] cas d'erreur ou de revue humaine ;
+- [ ] evaluation avec protocole et chiffres ;
+- [ ] limites, cout, latence et risques ;
+- [ ] presentation de 5 a 8 minutes ;
+- [ ] aucune donnee personnelle ni secret dans le depot.
+
+## Format de demonstration
+
+1. Presenter le dossier entrant.
+2. Montrer les sorties des specialistes.
+3. Montrer l'EvidenceStore et les identifiants de preuves.
+4. Afficher la decision, les citations et le score de fraude.
+5. Executer un cas degrade et expliquer le comportement attendu.
+
+## Questions de soutenance
+
+- Quelle partie est deterministe et quelle partie est probabiliste ?
+- Comment empechez-vous l'arbitre d'utiliser une piece brute ?
+- Comment detectez-vous une citation inventee ?
+- Quels cas doivent obligatoirement etre transmis a un humain ?
+- Qu'avez-vous mesure, et quelles erreurs restent non mesurees ?

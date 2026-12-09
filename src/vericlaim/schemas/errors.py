@@ -1,29 +1,31 @@
-"""États d'erreur minimaux obligatoires et télémétrie d'exécution (ARCHITECTURE.md)."""
-
-from __future__ import annotations
-
-from dataclasses import dataclass, field
-from enum import StrEnum
-from typing import Any
+from enum import Enum
+from pydantic import BaseModel
 
 
-class PipelineErrorCode(StrEnum):
-    """Les 5 états d'erreur obligatoires du graphe déterministe VeriClaim."""
-
-    INVALID_INPUT = "invalid_input"
-    LOW_QUALITY = "low_quality"
-    EXTRACTION_FAILED = "extraction_failed"
-    CITATION_INVALID = "citation_invalid"
-    NEEDS_HUMAN_REVIEW = "needs_human_review"
+class PipelineErrorCode(str, Enum):
+    INGESTION_ERROR = "ingestion_error"
+    VALIDATION_ERROR = "validation_error"
+    AGENT_ERROR = "agent_error"
+    CITATION_ERROR = "citation_error"
+    STORAGE_ERROR = "storage_error"
 
 
-@dataclass(frozen=True)
-class AgentTelemetry:
-    """Mesure standardisée de latence, statut et coût par étape d'agent."""
-
+class AgentTelemetry(BaseModel):
     agent_name: str
-    status: str  # "ok" | "retried" | "failed" | "fallback"
-    latency_ms: float
+    latency_ms: float = 0.0
+    status: str = "ok"
     error_code: PipelineErrorCode | None = None
-    estimated_cost_usd: float = 0.0
-    metadata: dict[str, Any] = field(default_factory=dict)
+    error_message: str | None = None
+
+
+class IngestionIssueCode(str, Enum):
+    MISSING_FILE = "missing_file"
+    UNREADABLE_FILE = "unreadable_file"
+    INVALID_CLAIM_FORMAT = "invalid_claim_format"
+    UNSUPPORTED_ATTACHMENT = "unsupported_attachment"
+
+
+class IngestionIssue(BaseModel):
+    code: IngestionIssueCode
+    file_path: str
+    message: str
