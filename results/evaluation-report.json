@@ -1,0 +1,1341 @@
+{
+  "dataset_protocol": {
+    "holdout_size": 24,
+    "holdout_ids": "CLM-HOLD-001..CLM-HOLD-024",
+    "disjoint_from_dev_cases": true,
+    "dev_cases_excluded_from_holdout": [
+      "CLM-SYN-001",
+      "CLM-SYN-002",
+      "CLM-SYN-003",
+      "CLM-SYN-004",
+      "CLM-DEMO-001"
+    ],
+    "execution_mode": "deterministic_local_pipeline"
+  },
+  "dev_synthetic_results": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_risk": "low",
+      "predicted_fraud_risk": "low",
+      "eligible_amount_eur": 1550.0,
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "passed": true
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_risk": "unknown",
+      "predicted_fraud_risk": "unknown",
+      "eligible_amount_eur": null,
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-policy-collision-coverage",
+        "ev-image-front-bumper-clear"
+      ],
+      "passed": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_risk": "high",
+      "predicted_fraud_risk": "high",
+      "eligible_amount_eur": null,
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "passed": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_risk": "low",
+      "predicted_fraud_risk": "low",
+      "eligible_amount_eur": 0.0,
+      "citations": [
+        "C-02",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-no-collision-coverage"
+      ],
+      "passed": true
+    },
+    {
+      "claim_id": "CLM-DEMO-001",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_risk": "low",
+      "predicted_fraud_risk": "low",
+      "eligible_amount_eur": 1550.0,
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "passed": true
+    }
+  ],
+  "decision_and_routing": {
+    "total_cases": 24,
+    "decision_accuracy": 0.9167,
+    "route_accuracy": 0.9167,
+    "automatic_route_precision": 0.9231,
+    "human_review_precision": 1.0,
+    "fraud_review_precision": 0.8333,
+    "abstention_rate": 0.4583,
+    "invalid_citation_decision_rate": 0.0,
+    "decisions_without_valid_citation": 0
+  },
+  "fraud": {
+    "review_threshold": 0.6,
+    "medium_threshold": 0.3,
+    "confusion_matrix": {
+      "tp": 5,
+      "fp": 1,
+      "tn": 17,
+      "fn": 1
+    },
+    "precision": 0.8333,
+    "recall": 0.8333,
+    "f1": 0.8333,
+    "score_distribution": {
+      "min": 0.0,
+      "max": 0.97,
+      "mean": 0.2363,
+      "median": 0.1,
+      "bins": {
+        "[0.00, 0.30[": 18,
+        "[0.30, 0.60[": 0,
+        "[0.60, 1.00]": 6
+      }
+    },
+    "false_positive_examples": [
+      {
+        "claim_id": "CLM-HOLD-023",
+        "scenario": "realistic_false_positive_clumsy_claimant",
+        "fraud_score": 0.65,
+        "expected_route": "automatic",
+        "predicted_route": "fraud_review",
+        "signals": [
+          "[ev-form-estimated-amount, ev-pdf-estimate-amount] Ecart de montant important observe : 3500 EUR declares contre 1400 EUR sur le devis (+0.40 ; verification documentaire recommandee).",
+          "Contradiction de zone [ev-form-incident-description, ev-pdf-estimate-zone] : la zone declaree ne correspond pas a la zone mentionnee sur le devis. (+0.25 ; incoherence de zone a verifier).",
+          "Score agrege (0.65) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+        ],
+        "analysis": "Faux positif attendu : assure maladroit surestimant le montant et confondant avant/arriere dans sa declaration, declenchant une revue fraude legitime."
+      }
+    ],
+    "false_negative_examples": [
+      {
+        "claim_id": "CLM-HOLD-024",
+        "scenario": "realistic_false_negative_collusive_overbilling",
+        "fraud_score": 0.1,
+        "expected_route": "fraud_review",
+        "predicted_route": "automatic",
+        "signals": [
+          "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+        ],
+        "analysis": "Faux negatif attendu : surfacturation collusive ou les montants, dates et zones concordent en surface sans historique de sinistres ou chiffrage visuel."
+      }
+    ]
+  },
+  "extraction_and_evidences": {
+    "overall_field_exact_match": 1.0,
+    "per_field_exact_match": {
+      "incident_date": 1.0,
+      "incident_type": 1.0,
+      "estimate_amount_eur": 1.0,
+      "document_date": 1.0,
+      "image_damage_detected": 1.0
+    },
+    "existing_citation_rate": 1.0,
+    "supporting_citation_rate": 1.0,
+    "schema_errors_count": 0,
+    "regenerated_outputs_count": 0
+  },
+  "exploitation": {
+    "avg_latency_ms": 10.854,
+    "p95_latency_ms": 12.415,
+    "agent_metrics": {
+      "input_validator": {
+        "agent_name": "input_validator",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.013,
+        "max_latency_ms": 0.021
+      },
+      "domain_classifier": {
+        "agent_name": "domain_classifier",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.038,
+        "max_latency_ms": 0.045
+      },
+      "form_agent": {
+        "agent_name": "form_agent",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.048,
+        "max_latency_ms": 0.063
+      },
+      "doc_agent": {
+        "agent_name": "doc_agent",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.933,
+        "max_latency_ms": 1.628
+      },
+      "image_agent": {
+        "agent_name": "image_agent",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.78,
+        "max_latency_ms": 1.199
+      },
+      "evidence_store_validator": {
+        "agent_name": "evidence_store_validator",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 2.632,
+        "max_latency_ms": 3.61
+      },
+      "contract_rag": {
+        "agent_name": "contract_rag",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 2.285,
+        "max_latency_ms": 4.035
+      },
+      "consistency_auditor": {
+        "agent_name": "consistency_auditor",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.075,
+        "max_latency_ms": 0.147
+      },
+      "fraud_agent": {
+        "agent_name": "fraud_agent",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.05,
+        "max_latency_ms": 0.084
+      },
+      "blind_arbiter": {
+        "agent_name": "blind_arbiter",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.219,
+        "max_latency_ms": 0.357
+      },
+      "letter_agent": {
+        "agent_name": "letter_agent",
+        "calls": 24,
+        "failures": 0,
+        "retries": 0,
+        "failure_rate": 0.0,
+        "avg_latency_ms": 0.121,
+        "max_latency_ms": 0.196
+      }
+    },
+    "estimated_cost_usd_per_claim": 0.0,
+    "estimated_cloud_llm_cost_usd_per_claim": 0.018,
+    "degraded_mode_behavior": "En cas de piece manquante, image/document corrompu ou agent indisponible, l'orchestrateur isole la panne, journalise l'etat d'erreur type et oriente vers `needs_human_review` sans jamais bloquer le graphe ni inventer de preuve."
+  },
+  "perturbations": [
+    {
+      "name": "deleted_attachment",
+      "passed": true,
+      "observed_route": "human_review",
+      "observed_error_codes": [
+        "needs_human_review",
+        "extraction_failed"
+      ],
+      "needs_human_review": true,
+      "summary": "Suppression de la pièce justificative 'repair-estimate.txt'."
+    },
+    {
+      "name": "modified_date_contradiction",
+      "passed": true,
+      "observed_route": "fraud_review",
+      "observed_error_codes": [
+        "needs_human_review"
+      ],
+      "needs_human_review": true,
+      "summary": "Modification de la date du devis vers '2025-01-01' (antérieure au sinistre)."
+    },
+    {
+      "name": "corrupted_attachment",
+      "passed": true,
+      "observed_route": "human_review",
+      "observed_error_codes": [
+        "low_quality",
+        "needs_human_review"
+      ],
+      "needs_human_review": true,
+      "summary": "Corruption binaire de la pièce 'repair-estimate.txt'."
+    },
+    {
+      "name": "specialist_unavailable",
+      "passed": true,
+      "observed_route": "human_review",
+      "observed_error_codes": [
+        "extraction_failed",
+        "needs_human_review"
+      ],
+      "needs_human_review": true,
+      "summary": "Simulation d'indisponibilite de DocAgent : isolation de panne et escalade HITL."
+    }
+  ],
+  "known_limitations": [
+    "Le mode local sans cle LLM analyse les photos JPG/PNG par heuristique CV/qualite (VehiDE/VLM optionnel).",
+    "Sans historique inter-sinistres en base (`claim_history`), une surfacturation collusive coherente en surface (ex: CLM-HOLD-024) reste difficile a detecter.",
+    "Un ecart declaratif honnete d'un assure maladroit (ex: CLM-HOLD-023) declenche une revue fraude preventive (faux positif resolu par HITL)."
+  ],
+  "cases": [
+    {
+      "claim_id": "CLM-HOLD-001",
+      "scenario": "covered_collision_front_bumper",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-front-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.522,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Collision couverte avec franchise 200 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-002",
+      "scenario": "covered_collision_right_door",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-right-door-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.883,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Ecart minime (50 EUR) couvert apres franchise 350 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-003",
+      "scenario": "covered_collision_rear_bumper",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-rear-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.709,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Petit sinistre arriere couvert apres franchise 150 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-004",
+      "scenario": "covered_collision_left_fender",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-front-left-fender-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.299,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Collision aile gauche couverte apres franchise 500 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-005",
+      "scenario": "covered_collision_left_door",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.11,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Collision laterale couverte."
+    },
+    {
+      "claim_id": "CLM-HOLD-006",
+      "scenario": "covered_collision_hood",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-hood-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.781,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Capot avant couvert apres franchise 350 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-007",
+      "scenario": "covered_collision_right_fender",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-front-right-fender-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 12.415,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Aile avant droite couverte apres franchise 150 EUR."
+    },
+    {
+      "claim_id": "CLM-HOLD-008",
+      "scenario": "excluded_mechanical_failure_1",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.05,
+      "fraud_signals": [
+        "[ev-form-incident-type, ev-contract-clause-c-02] Sinistre declare comme panne mecanique hors garantie collision : aucun indicateur de risque eleve releve (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-02",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.189,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Exclusion C-02 pour panne mecanique sans collision."
+    },
+    {
+      "claim_id": "CLM-HOLD-009",
+      "scenario": "excluded_mechanical_failure_2",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.05,
+      "fraud_signals": [
+        "[ev-form-incident-type, ev-contract-clause-c-02] Sinistre declare comme panne mecanique hors garantie collision : aucun indicateur de risque eleve releve (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-02",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 9.767,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Exclusion C-02 anglophone."
+    },
+    {
+      "claim_id": "CLM-HOLD-010",
+      "scenario": "out_of_effective_dates_before",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-policy-out-of-dates",
+        "ev-image-front-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.27,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Hors dates d'effet de la police (Clause C-01)."
+    },
+    {
+      "claim_id": "CLM-HOLD-011",
+      "scenario": "out_of_effective_dates_after",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-policy-out-of-dates",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.188,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Sinistre posterieur a l'expiration du contrat (C-01)."
+    },
+    {
+      "claim_id": "CLM-HOLD-012",
+      "scenario": "no_collision_coverage_third_party",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-no-collision-coverage",
+        "ev-image-rear-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.898,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Police third_party_liability sans garantie collision."
+    },
+    {
+      "claim_id": "CLM-HOLD-013",
+      "scenario": "missing_estimate_document_1",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.0,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-image-front-bumper-damage] Evaluation du risque indeterminee (unknown) : pieces justificatives incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un indicateur de fraude et requiert une revue humaine (Clause C-03)."
+      ],
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-policy-collision-coverage",
+        "ev-image-front-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.298,
+      "error_codes": [
+        "extraction_failed",
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Devis manquant -> C-03 revue humaine, pas fraude."
+    },
+    {
+      "claim_id": "CLM-HOLD-014",
+      "scenario": "missing_estimate_document_2",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.0,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-image-right-door-damage] Evaluation du risque indeterminee (unknown) : pieces justificatives incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un indicateur de fraude et requiert une revue humaine (Clause C-03)."
+      ],
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-policy-collision-coverage",
+        "ev-image-right-door-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 17.345,
+      "error_codes": [
+        "extraction_failed",
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Piece manquante -> revue humaine C-03."
+    },
+    {
+      "claim_id": "CLM-HOLD-015",
+      "scenario": "missing_damage_photo_on_collision",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.0,
+      "fraud_signals": [
+        "[ev-form-incident-date] Evaluation du risque indeterminee (unknown) : pieces justificatives incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un indicateur de fraude et requiert une revue humaine (Clause C-03)."
+      ],
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 8.951,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Aucune photo fournie sur collision -> revue humaine C-03."
+    },
+    {
+      "claim_id": "CLM-HOLD-016",
+      "scenario": "photo_shows_no_visible_damage",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.0,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-image-front-bumper-clear] Evaluation du risque indeterminee (unknown) : pieces justificatives incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un indicateur de fraude et requiert une revue humaine (Clause C-03)."
+      ],
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-front-bumper-clear"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.269,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Image sans dommage notable -> C-03 revue humaine."
+    },
+    {
+      "claim_id": "CLM-HOLD-017",
+      "scenario": "corrupted_estimate_low_quality",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.0,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-image-left-side-damage] Evaluation du risque indeterminee (unknown) : pieces justificatives incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un indicateur de fraude et requiert une revue humaine (Clause C-03)."
+      ],
+      "citations": [
+        "C-03",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.75,
+      "error_codes": [
+        "low_quality",
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Fichier binaire corrompu -> low_quality + revue humaine."
+    },
+    {
+      "claim_id": "CLM-HOLD-018",
+      "scenario": "fraud_predated_quote_and_amount_gap",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.85,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-date] Incoherence temporelle observee : devis date du 2026-10-25 anterieur a l'incident declare le 2026-11-10 (+0.45 ; indicateur a verifier).",
+        "[ev-form-estimated-amount, ev-pdf-estimate-amount] Ecart de montant important observe : 7800 EUR declares contre 1600 EUR sur le devis (+0.40 ; verification documentaire recommandee).",
+        "Score agrege (0.85) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.82,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Devis antidate + ecart montant majeur -> revue fraude C-04."
+    },
+    {
+      "claim_id": "CLM-HOLD-019",
+      "scenario": "fraud_predated_quote_and_zone_mismatch",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.7,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-date] Incoherence temporelle observee : devis date du 2026-09-12 anterieur a l'incident declare le 2026-09-20 (+0.45 ; indicateur a verifier).",
+        "Contradiction de zone [ev-form-incident-description, ev-pdf-estimate-zone] : la zone declaree ne correspond pas a la zone mentionnee sur le devis. (+0.25 ; incoherence de zone a verifier).",
+        "Score agrege (0.70) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-rear-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.396,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Devis antidate (0.45) + contradiction zone avant/arriere (0.25)."
+    },
+    {
+      "claim_id": "CLM-HOLD-020",
+      "scenario": "fraud_amount_gap_and_zone_mismatch",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.65,
+      "fraud_signals": [
+        "[ev-form-estimated-amount, ev-pdf-estimate-amount] Ecart de montant important observe : 5400 EUR declares contre 1400 EUR sur le devis (+0.40 ; verification documentaire recommandee).",
+        "Contradiction de zone [ev-form-incident-description, ev-pdf-estimate-zone] : la zone declaree ne correspond pas a la zone mentionnee sur le devis. (+0.25 ; incoherence de zone a verifier).",
+        "Score agrege (0.65) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-rear-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.608,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Ecart montant majeur (0.40) + zone gauche vs arriere (0.25)."
+    },
+    {
+      "claim_id": "CLM-HOLD-021",
+      "scenario": "fraud_predated_overnight_major_damage",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.65,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-date] Incoherence temporelle observee : devis date du 2026-11-01 anterieur a l'incident declare le 2026-11-15 (+0.45 ; indicateur a verifier).",
+        "[ev-form-incident-description, ev-image-left-side-damage] Ecart de severite observe entre la description declaree et les dommages visibles (+0.12 ; signal complementaire a verifier).",
+        "[ev-form-incident-description] Circonstances declarees peu corroborees (+0.08 ; element contextuel a verifier).",
+        "Score agrege (0.65) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.833,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Devis antidate (0.45) + disproportion severite (0.12) + nocturne (0.08)."
+    },
+    {
+      "claim_id": "CLM-HOLD-022",
+      "scenario": "fraud_triple_contradiction",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.97,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-date] Incoherence temporelle observee : devis date du 2026-11-10 anterieur a l'incident declare le 2026-11-22 (+0.45 ; indicateur a verifier).",
+        "[ev-form-estimated-amount, ev-pdf-estimate-amount] Ecart de montant important observe : 8900 EUR declares contre 1750 EUR sur le devis (+0.40 ; verification documentaire recommandee).",
+        "[ev-form-incident-description, ev-image-right-door-damage] Ecart de severite observe entre la description declaree et les dommages visibles (+0.12 ; signal complementaire a verifier).",
+        "Score agrege (0.97) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-right-door-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 11.363,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Triple contradiction date + montant + zone."
+    },
+    {
+      "claim_id": "CLM-HOLD-023",
+      "scenario": "realistic_false_positive_clumsy_claimant",
+      "expected_decision": "covered",
+      "predicted_decision": "undetermined",
+      "expected_route": "automatic",
+      "predicted_route": "fraud_review",
+      "expected_fraud_positive": false,
+      "predicted_fraud_positive": true,
+      "fraud_score": 0.65,
+      "fraud_signals": [
+        "[ev-form-estimated-amount, ev-pdf-estimate-amount] Ecart de montant important observe : 3500 EUR declares contre 1400 EUR sur le devis (+0.40 ; verification documentaire recommandee).",
+        "Contradiction de zone [ev-form-incident-description, ev-pdf-estimate-zone] : la zone declaree ne correspond pas a la zone mentionnee sur le devis. (+0.25 ; incoherence de zone a verifier).",
+        "Score agrege (0.65) >= seuil de revue (0.60) : orientation vers revue fraude recommandee. Ce score constitue un indicateur de priorisation et non une preuve de fraude (Clause C-04)."
+      ],
+      "citations": [
+        "C-01",
+        "C-04",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-rear-bumper-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.727,
+      "error_codes": [
+        "needs_human_review"
+      ],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Faux positif attendu : assure maladroit surestimant le montant et confondant avant/arriere dans sa declaration, declenchant une revue fraude legitime."
+    },
+    {
+      "claim_id": "CLM-HOLD-024",
+      "scenario": "realistic_false_negative_collusive_overbilling",
+      "expected_decision": "undetermined",
+      "predicted_decision": "covered",
+      "expected_route": "fraud_review",
+      "predicted_route": "automatic",
+      "expected_fraud_positive": true,
+      "predicted_fraud_positive": false,
+      "fraud_score": 0.1,
+      "fraud_signals": [
+        "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+      ],
+      "citations": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-estimated-amount",
+        "ev-pdf-estimate-amount",
+        "ev-pdf-estimate-date",
+        "ev-policy-collision-coverage",
+        "ev-image-left-side-damage"
+      ],
+      "citations_valid": true,
+      "all_citations_exist": true,
+      "supporting_citation_ratio": 1.0,
+      "schema_valid": true,
+      "regeneration_count": 0,
+      "latency_ms": 10.107,
+      "error_codes": [],
+      "field_matches": {
+        "incident_date": true,
+        "incident_type": true,
+        "estimate_amount_eur": true,
+        "document_date": true,
+        "image_damage_detected": true
+      },
+      "notes": "Faux negatif attendu : surfacturation collusive ou les montants, dates et zones concordent en surface sans historique de sinistres ou chiffrage visuel."
+    }
+  ]
+}

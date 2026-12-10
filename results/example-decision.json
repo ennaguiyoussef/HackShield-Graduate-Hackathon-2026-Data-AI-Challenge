@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.1,
+  "fraud_signals": [
+    "[ev-form-incident-date, ev-pdf-estimate-amount] Aucune incoherence materielle ou temporelle detectee (seuil de revue : 0.60)."
+  ],
+  "eligible_amount_eur": 1550,
+  "citations": [
+    "C-01",
+    "C-05",
+    "ev-form-incident-date",
+    "ev-form-incident-type",
+    "ev-form-estimated-amount",
+    "ev-pdf-estimate-amount",
+    "ev-pdf-estimate-date",
+    "ev-policy-collision-coverage",
+    "ev-image-left-side-damage"
+  ],
+  "confidence": 0.96,
+  "needs_human_review": false,
+  "explanation": "Sinistre couvert (decision automatique, Clauses C-01 et C-05) : les preuves sont coherentes. Montant eligible calcule apres deduction de la franchise (300 EUR) sur un devis de 1850 EUR : 1550 EUR."
+}
