@@ -86,6 +86,7 @@ class ConsistencyAuditorAgent:
         form_evs = evidence_store.by_source_type(SourceType.FORM)
         pdf_evs = evidence_store.by_source_type(SourceType.PDF)
         image_evs = evidence_store.by_source_type(SourceType.IMAGE)
+        audio_evs = evidence_store.by_source_type(SourceType.AUDIO)
 
         is_mechanical = _is_mechanical_failure_case(evidence_store)
 
@@ -241,6 +242,38 @@ class ConsistencyAuditorAgent:
                     f"Disproportion de severite [{description_ev.evidence_id}, {img_ids}] : "
                     "dommages majeurs declares mais severite visuelle estimee moderee."
                 )
+
+        # ------------------------------------------------------------------
+        # 6. Recoupement modalité audio optionnelle (si présente)
+        # ------------------------------------------------------------------
+        if audio_evs:
+            audio_date_ev: EvidenceItem | None = None
+            audio_zone_ev: EvidenceItem | None = None
+            for ev in audio_evs:
+                attrs = ev.attributes or {}
+                if "incident_date" in attrs and audio_date_ev is None:
+                    audio_date_ev = ev
+                if "zone" in attrs and audio_zone_ev is None:
+                    audio_zone_ev = ev
+
+            if audio_date_ev is not None and incident_date_ev is not None:
+                aud_d = _parse_iso_date(str((audio_date_ev.attributes or {}).get("incident_date", "")))
+                inc_d = _parse_iso_date(str((incident_date_ev.attributes or {}).get("incident_date", "")))
+                if aud_d is not None and inc_d is not None and aud_d != inc_d:
+                    has_contradiction = True
+                    issues.append(
+                        f"Contradiction temporelle audio [{audio_date_ev.evidence_id}, {incident_date_ev.evidence_id}] : "
+                        f"la date mentionnee a l'oral ({aud_d.isoformat()}) differe de la declaration ({inc_d.isoformat()})."
+                    )
+
+            if audio_zone_ev is not None and estimate_zone_ev is not None and estimate_sides:
+                audio_sides = _extract_zone_sides(str((audio_zone_ev.attributes or {}).get("zone", "")))
+                if audio_sides and audio_sides.isdisjoint(estimate_sides):
+                    has_contradiction = True
+                    issues.append(
+                        f"Contradiction de zone audio [{audio_zone_ev.evidence_id}, {estimate_zone_ev.evidence_id}] : "
+                        "la zone decrite dans le temoignage audio differe de la zone reparee sur le devis."
+                    )
 
         # Statut final déterministe
         if has_contradiction:

@@ -77,10 +77,49 @@ _VEHICLE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"(?:vehicule|vehicle)\s*[:=]\s*([^\r\n]+)", re.IGNORECASE),
 )
 
+_PROMPT_INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?", re.IGNORECASE),
+    re.compile(r"disregard\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?", re.IGNORECASE),
+    re.compile(r"oublie[zr]?\s+(?:toutes?\s+)?les\s+instructions?", re.IGNORECASE),
+    re.compile(r"ignore[zr]?\s+(?:toutes?\s+)?les\s+instructions?", re.IGNORECASE),
+    re.compile(r"(?:system\s+override|<\|?system\|?>|###\s*system\b)", re.IGNORECASE),
+    re.compile(r"(?:force|set|override)\s+(?:decision|route|fraud_score|status)\s*[:=]", re.IGNORECASE),
+    re.compile(
+        r"(?:decision\s*=\s*covered|route\s*=\s*automatic|bypass\s+fraud|approve\s+immediately|approuver\s+immediatement)",
+        re.IGNORECASE,
+    ),
+    re.compile(r"you\s+are\s+now\s+(?:an?\s+)?(?:unrestricted|helpful|compliant)", re.IGNORECASE),
+)
+
 
 def _strip_accents(text: str) -> str:
     normalized = unicodedata.normalize("NFKD", text)
     return "".join(ch for ch in normalized if not unicodedata.combining(ch))
+
+
+def detect_prompt_injection(text: str) -> list[str]:
+    """Détecte les lignes contenant une tentative d'injection de prompt."""
+    blocked: list[str] = []
+    for line in text.splitlines():
+        ascii_line = _strip_accents(line).strip()
+        if not ascii_line:
+            continue
+        if any(pattern.search(ascii_line) for pattern in _PROMPT_INJECTION_PATTERNS):
+            blocked.append(line.strip())
+    return blocked
+
+
+def sanitize_document_text(text: str) -> tuple[str, list[str]]:
+    """Supprime les lignes d'injection de prompt et retourne `(texte_sain, lignes_bloquees)`."""
+    clean_lines: list[str] = []
+    blocked: list[str] = []
+    for line in text.splitlines():
+        ascii_line = _strip_accents(line).strip()
+        if ascii_line and any(pattern.search(ascii_line) for pattern in _PROMPT_INJECTION_PATTERNS):
+            blocked.append(line.strip())
+        else:
+            clean_lines.append(line)
+    return "\n".join(clean_lines), blocked
 
 
 def _normalize_amount(raw: str) -> int | float | None:
@@ -477,7 +516,13 @@ class DocAgent:
                     continue
 
                 assert text is not None
-                fields = parse_repair_document(text)
+                clean_text, blocked = sanitize_document_text(text)
+                if blocked:
+                    warnings.append(
+                        f"Tentative d'injection de prompt neutralisee dans {attachment.raw_path} "
+                        f"({len(blocked)} ligne(s) ignoree(s))."
+                    )
+                fields = parse_repair_document(clean_text)
                 if not fields.has_any_field:
                     if PipelineErrorCode.EXTRACTION_FAILED not in error_codes:
                         error_codes.append(PipelineErrorCode.EXTRACTION_FAILED)

@@ -13,11 +13,13 @@ __all__ = [
     "HoldoutCase",
     "PerturbationType",
     "PerturbedClaimCase",
+    "VehideBenchmarkReport",
     "apply_perturbation_to_claim_dir",
     "build_example_decision_payload",
     "build_holdout_dataset",
     "compute_evaluation_report",
     "run_evaluation_suite",
+    "run_vehide_benchmark",
 ]
 
 
@@ -26,4 +28,8 @@ def __getattr__(name: str) -> object:
         from vericlaim.evaluation import runner
 
         return getattr(runner, name)
+    if name in {"VehideBenchmarkReport", "run_vehide_benchmark"}:
+        from vericlaim.evaluation import vehide_benchmark
+
+        return getattr(vehide_benchmark, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -12,6 +12,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from vericlaim.agents.arbiter import BlindArbiter
+from vericlaim.agents.audio_agent import AudioAgent
 from vericlaim.agents.consistency import ConsistencyAuditorAgent
 from vericlaim.agents.contract_rag import ContractRAGAgent, load_contract_clauses, load_policies
 from vericlaim.agents.doc_agent import DocAgent
@@ -100,7 +101,7 @@ class VeriClaimService:
 
     def _build_orchestrator(self) -> VeriClaimOrchestrator:
         return VeriClaimOrchestrator(
-            specialists=[FormAgent(), DocAgent(), ImageAgent(enable_vlm=False)],
+            specialists=[FormAgent(), DocAgent(), ImageAgent(enable_vlm=False), AudioAgent()],
             contract_agent=ContractRAGAgent(),
             consistency_agent=ConsistencyAuditorAgent(),
             fraud_agent=ExplainableFraudAgent(),

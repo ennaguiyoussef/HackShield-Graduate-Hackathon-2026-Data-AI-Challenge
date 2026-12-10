@@ -21,6 +21,7 @@ EXTENSION_MAP: dict[str, AttachmentType] = {
     ".mp3": AttachmentType.AUDIO,
     ".wav": AttachmentType.AUDIO,
     ".m4a": AttachmentType.AUDIO,
+    ".ogg": AttachmentType.AUDIO,
 }
 
 _AUTO_KEYWORDS: frozenset[str] = frozenset(

@@ -1,5 +1,6 @@
 """Agents spécialisés, raisonnement et arbitrage aveugle VeriClaim."""
 
+from vericlaim.agents.audio_agent import AudioAgent
 from vericlaim.agents.base import (
     BlindArbiterAgent,
     ConsistencyAgent,
@@ -15,6 +16,7 @@ from vericlaim.agents.base import (
 )
 
 __all__ = [
+    "AudioAgent",
     "BlindArbiterAgent",
     "ConsistencyAgent",
     "ConsistencyOutput",

@@ -313,7 +313,10 @@ async def _call_openai_compatible_vlm(
         ],
     }
 
-    endpoint = f"{(settings.llm_base_url or 'https://api.openai.com/v1').rstrip('/')}/chat/completions"
+    base_url = (settings.llm_base_url or "https://api.openai.com/v1").rstrip("/")
+    if "generativelanguage.googleapis.com" in base_url and not base_url.endswith("/openai"):
+        base_url = f"{base_url}/openai"
+    endpoint = f"{base_url}/chat/completions"
     async with httpx.AsyncClient(timeout=20.0) as client:
         response = await client.post(
             endpoint,
