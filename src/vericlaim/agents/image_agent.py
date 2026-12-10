@@ -313,9 +313,10 @@ async def _call_openai_compatible_vlm(
         ],
     }
 
+    endpoint = f"{(settings.llm_base_url or 'https://api.openai.com/v1').rstrip('/')}/chat/completions"
     async with httpx.AsyncClient(timeout=20.0) as client:
         response = await client.post(
-            "https://api.openai.com/v1/chat/completions",
+            endpoint,
             headers={"Authorization": f"Bearer {settings.llm_api_key}"},
             json=payload,
         )

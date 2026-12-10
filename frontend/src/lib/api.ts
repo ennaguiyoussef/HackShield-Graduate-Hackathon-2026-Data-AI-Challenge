@@ -1,4 +1,12 @@
-import type { DecisionOutput, EvaluationSummary, HumanReviewItem } from "@/lib/types";
+import type {
+  ClaimCatalogItem,
+  EvaluationStepResponse,
+  HealthResponse,
+  HumanReviewItem,
+  MetricsResponse,
+  PerturbationType,
+  ReviewDecisionPayload,
+} from "@/lib/types";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
@@ -14,29 +22,59 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new Error(`API error ${response.status} on ${path}`);
+    const body = await response.text();
+    throw new Error(`API ${response.status} sur ${path}: ${body.slice(0, 200)}`);
   }
   return (await response.json()) as T;
 }
 
-export async function checkHealth(): Promise<{ status: string; service: string; version: string }> {
-  return fetchJson("/health");
+export async function checkHealth(): Promise<HealthResponse> {
+  return fetchJson<HealthResponse>("/health");
 }
 
-export async function listClaims(): Promise<{ items: Array<Record<string, unknown>>; status: string }> {
-  return fetchJson("/api/v1/claims");
+export async function listClaims(): Promise<{ items: ClaimCatalogItem[]; status: string }> {
+  return fetchJson<{ items: ClaimCatalogItem[]; status: string }>("/api/v1/claims");
 }
 
-export async function evaluateClaim(claimId: string): Promise<DecisionOutput | Record<string, unknown>> {
-  return fetchJson(`/api/v1/claims/${encodeURIComponent(claimId)}/evaluate`, {
-    method: "POST",
-  });
+export async function evaluateClaim(
+  claimId: string,
+  perturbation?: PerturbationType | null
+): Promise<EvaluationStepResponse> {
+  return fetchJson<EvaluationStepResponse>(
+    `/api/v1/claims/${encodeURIComponent(claimId)}/evaluate`,
+    {
+      method: "POST",
+      body: JSON.stringify({ perturbation: perturbation ?? null }),
+    }
+  );
 }
 
-export async function listReviews(): Promise<{ items: HumanReviewItem[]; status: string }> {
-  return fetchJson("/api/v1/reviews");
+export async function listReviews(
+  status = "pending",
+  queueType?: "human_review" | "fraud_review" | ""
+): Promise<{ items: HumanReviewItem[]; status: string }> {
+  const params = new URLSearchParams();
+  if (status) params.set("status", status);
+  if (queueType) params.set("queue_type", queueType);
+  const qs = params.toString();
+  return fetchJson<{ items: HumanReviewItem[]; status: string }>(
+    `/api/v1/reviews${qs ? `?${qs}` : ""}`
+  );
 }
 
-export async function getMetrics(): Promise<{ report: EvaluationSummary | null; status: string }> {
-  return fetchJson("/api/v1/metrics");
+export async function decideReview(
+  reviewId: string,
+  payload: ReviewDecisionPayload
+): Promise<{ item: HumanReviewItem; status: string }> {
+  return fetchJson<{ item: HumanReviewItem; status: string }>(
+    `/api/v1/reviews/${encodeURIComponent(reviewId)}/decide`,
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export async function getMetrics(): Promise<MetricsResponse> {
+  return fetchJson<MetricsResponse>("/api/v1/metrics");
 }

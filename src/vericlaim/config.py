@@ -35,6 +35,7 @@ class Settings:
 
     llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""), repr=False)
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", ""))
+    llm_base_url: str = field(default_factory=lambda: os.getenv("LLM_BASE_URL", ""))
     supabase_url: str = field(default_factory=lambda: os.getenv("SUPABASE_URL", ""))
     supabase_anon_key: str = field(
         default_factory=lambda: os.getenv("SUPABASE_ANON_KEY", ""),

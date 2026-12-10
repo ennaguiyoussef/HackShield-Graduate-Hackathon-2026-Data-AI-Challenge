@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from fastapi import FastAPI
+from typing import Annotated
+
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from vericlaim import __version__
+from vericlaim.api.dependencies import get_vericlaim_service
 from vericlaim.api.routes import claims_router, metrics_router, reviews_router
+from vericlaim.api.service import VeriClaimService
 from vericlaim.config import get_settings
 
 
@@ -27,10 +31,11 @@ def create_app() -> FastAPI:
     )
 
     @app.get("/health", tags=["system"])
-    def health() -> dict[str, str]:
+    def health(
+        service: Annotated[VeriClaimService, Depends(get_vericlaim_service)],
+    ) -> dict[str, object]:
         return {
-            "status": "ok",
-            "service": "vericlaim-api",
+            **service.health(),
             "version": __version__,
         }
 
