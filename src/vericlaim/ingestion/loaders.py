@@ -4,7 +4,7 @@ from typing import Any
 
 from vericlaim.ingestion.classifier import classify_attachment
 from vericlaim.ingestion.validator import validate_attachment_file
-from vericlaim.schemas.claim import Attachment, ClaimInput
+from vericlaim.schemas.claim import Attachment, ClaimInput, PolicyInput
 from vericlaim.schemas.errors import IngestionIssue, IngestionIssueCode
 
 
@@ -12,6 +12,11 @@ def _parse_single_claim(raw: dict[str, Any], base_dir: Path) -> ClaimInput:
     """Transforme un dictionnaire brut en ClaimInput normalisé et valide ses pièces."""
     incident = raw.get("incident", {})
     policy = raw.get("policy", {})
+    parsed_policy = (
+        PolicyInput.model_validate(policy)
+        if isinstance(policy, dict) and policy.get("policy_id")
+        else None
+    )
 
     policy_id = raw.get("policy_id") or policy.get("policy_id", "UNKNOWN-POLICY")
     amount = raw.get("estimated_amount_eur") or incident.get("estimated_amount_eur", 0.0)
@@ -55,7 +60,10 @@ def _parse_single_claim(raw: dict[str, Any], base_dir: Path) -> ClaimInput:
         incident_date=incident.get("date", ""),
         incident_type=incident.get("type", "collision"),
         incident_description=incident.get("description", ""),
+        incident_location=incident.get("location"),
+        declared_at=raw.get("declared_at"),
         estimated_amount_eur=float(amount),
+        policy=parsed_policy,
         attachments=attachments,
         issues=issues,
         raw_data=raw,
