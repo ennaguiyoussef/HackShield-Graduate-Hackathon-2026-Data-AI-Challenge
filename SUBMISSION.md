@@ -14,7 +14,7 @@
 - [x] cas d'erreur ou de revue humaine -> [`src/vericlaim/schemas/errors.py`](src/vericlaim/schemas/errors.py) (5 états d'erreur), `CLM-SYN-002` (`human_review`, Clause `C-03`), `CLM-SYN-003` (`fraud_review`, Clause `C-04`), portail HITL `/review` et [`src/vericlaim/evaluation/perturbations.py`](src/vericlaim/evaluation/perturbations.py) ;
 - [x] évaluation avec protocole et chiffres -> [`results/evaluation-report.json`](results/evaluation-report.json) (split Holdout séparé de 24 dossiers `CLM-HOLD-001..024` + 4 perturbations) et [`results/vehide-benchmark.json`](results/vehide-benchmark.json) (échantillon réel VehiDE hors Git) ;
 - [x] limites, coût, latence et risques -> section dédiée dans [`README.md`](README.md#6-latence-co%C3%BBt-estim%C3%A9-mod%C3%A8les--licences) et `known_limitations` dans [`results/evaluation-report.json`](results/evaluation-report.json) ;
-- [ ] presentation de 5 a 8 minutes ;
+- [x] présentation de 5 à 8 minutes -> [presentation](https://drive.google.com/file/d/1klBoMQXnuWHB0d2ix0Vf5-XmSXpfyVBL/view?usp=drivesdk) ;
 - [x] aucune donnée personnelle ni secret dans le dépôt -> données 100 % synthétiques, [`.gitignore`](.gitignore) durci (`.env`, `data/vehide/*`, `*.db`, fichiers locaux exclus), scan secrets vérifié (`0` occurrence).
 
 ---
