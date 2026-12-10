@@ -12,7 +12,7 @@ from __future__ import annotations
 import asyncio
 import time
 from collections.abc import Awaitable, Callable
-from typing import Any, TypeVar
+from typing import TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -126,9 +126,7 @@ def _check_decision_citations(
         if citation.startswith("ev-"):
             if citation not in valid_ev_ids:
                 invalid.append(citation)
-        elif valid_clause_ids and citation not in valid_clause_ids:
-            invalid.append(citation)
-        elif not valid_clause_ids and not citation.startswith("C-"):
+        elif valid_clause_ids and citation not in valid_clause_ids or not valid_clause_ids and not citation.startswith("C-"):
             invalid.append(citation)
 
     return invalid
@@ -188,7 +186,7 @@ class VeriClaimOrchestrator:
                     latency_ms=latency_ms,
                     metadata={"attempts": attempt},
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 if attempt < attempts and self.retry_backoff_seconds > 0:
                     await asyncio.sleep(self.retry_backoff_seconds)

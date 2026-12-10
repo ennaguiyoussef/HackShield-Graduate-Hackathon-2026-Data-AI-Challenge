@@ -80,14 +80,22 @@ def validate_citations(
                 "Incoherence semantique : une decision 'covered' doit citer la clause de garantie C-01."
             )
 
-    if decision.decision == CoverageDecision.NOT_COVERED:
-        if "C-05" in cited_clauses and "C-02" not in cited_clauses and "C-01" not in cited_clauses:
+    if (
+        decision.decision == CoverageDecision.NOT_COVERED
+        and "C-05" in cited_clauses
+        and "C-02" not in cited_clauses
+        and "C-01" not in cited_clauses
+    ):
             semantic_issues.append(
                 "Incoherence semantique : C-05 (franchise) seule ne justifie pas un refus 'not_covered'."
             )
 
-    if decision.route == DecisionRoute.FRAUD_REVIEW:
-        if valid_clause_ids and "C-04" in valid_clause_ids and "C-04" not in cited_clauses:
+    if (
+        decision.route == DecisionRoute.FRAUD_REVIEW
+        and valid_clause_ids
+        and "C-04" in valid_clause_ids
+        and "C-04" not in cited_clauses
+    ):
             semantic_issues.append(
                 "Incoherence semantique : un routage 'fraud_review' doit citer la clause C-04."
             )

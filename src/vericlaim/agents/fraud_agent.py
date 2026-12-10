@@ -94,8 +94,8 @@ class ExplainableFraudAgent:
                 fraud=FraudAssessment(
                     score=0.05,
                     signals=[
-                        f"{ref_tag}Sinistre declare comme panne mecanique hors garantie collision : "
-                        f"aucun indicateur de risque eleve releve (seuil de revue : {self.review_threshold:.2f})."
+                        (f"{ref_tag}Sinistre declare comme panne mecanique hors garantie collision : "
+                        f"aucun indicateur de risque eleve releve (seuil de revue : {self.review_threshold:.2f}).")
                     ],
                 ),
                 fraud_risk=FraudRiskLevel.LOW,
@@ -114,9 +114,9 @@ class ExplainableFraudAgent:
                 fraud=FraudAssessment(
                     score=0.0,
                     signals=[
-                        f"{ref_tag}Evaluation du risque indeterminee (unknown) : pieces justificatives "
+                        (f"{ref_tag}Evaluation du risque indeterminee (unknown) : pieces justificatives "
                         "incompletes ou insuffisantes. L'absence de justificatif ne constitue pas un "
-                        "indicateur de fraude et requiert une revue humaine (Clause C-03)."
+                        "indicateur de fraude et requiert une revue humaine (Clause C-03).")
                     ],
                 ),
                 fraud_risk=FraudRiskLevel.UNKNOWN,
@@ -219,8 +219,8 @@ class ExplainableFraudAgent:
                     fraud=FraudAssessment(
                         score=0.0,
                         signals=[
-                            "Evaluation indeterminee : aucune image ne confirme de dommage visible "
-                            "(verification humaine recommandee, non assimilable a une fraude)."
+                            ("Evaluation indeterminee : aucune image ne confirme de dommage visible "
+                            "(verification humaine recommandee, non assimilable a une fraude).")
                         ],
                     ),
                     fraud_risk=FraudRiskLevel.UNKNOWN,
@@ -235,8 +235,8 @@ class ExplainableFraudAgent:
                 fraud=FraudAssessment(
                     score=BASELINE_CLEAN_SCORE,
                     signals=[
-                        f"{ref_tag}Aucune incoherence materielle ou temporelle detectee "
-                        f"(seuil de revue : {self.review_threshold:.2f})."
+                        (f"{ref_tag}Aucune incoherence materielle ou temporelle detectee "
+                        f"(seuil de revue : {self.review_threshold:.2f}).")
                     ],
                 ),
                 fraud_risk=FraudRiskLevel.LOW,

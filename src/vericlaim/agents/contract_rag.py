@@ -182,9 +182,8 @@ def parse_contract_clauses(markdown_text: str, source_name: str = "contract.md")
             current_id = match.group(1).upper()
             current_title = match.group(2).strip()
             buffer = []
-        elif current_id is not None:
-            if line or buffer:
-                buffer.append(line)
+        elif current_id is not None and (line or buffer):
+            buffer.append(line)
 
     _flush()
     return clauses
@@ -573,9 +572,7 @@ class ContractRAGAgent:
         else:
             # Cas SYN-001 & sample-claim : collision couverte et cohérente -> C-01 + C-05
             raw_applicable.append("C-01")
-            if deductible_eur is not None and deductible_eur > 0:
-                raw_applicable.append("C-05")
-            elif "C-05" in clause_map:
+            if deductible_eur is not None and deductible_eur > 0 or "C-05" in clause_map:
                 raw_applicable.append("C-05")
             coverage_applicable = True
 

@@ -10,7 +10,7 @@ from vericlaim.agents.consistency import ConsistencyAuditorAgent
 from vericlaim.agents.contract_rag import ContractRAGAgent, load_contract_clauses, load_policies
 from vericlaim.agents.doc_agent import DocAgent
 from vericlaim.agents.form_agent import FormAgent
-from vericlaim.agents.fraud_agent import ExplainableFraudAgent, FRAUD_REVIEW_THRESHOLD
+from vericlaim.agents.fraud_agent import FRAUD_REVIEW_THRESHOLD, ExplainableFraudAgent
 from vericlaim.agents.image_agent import ImageAgent
 from vericlaim.ingestion.loaders import load_claim_file, load_claims_batch
 from vericlaim.schemas.decision import FraudRiskLevel

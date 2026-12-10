@@ -228,9 +228,7 @@ def _validate_raster_quality(
     """Vérifie l'intégrité et la qualité minimale d'une photo JPG/PNG/WEBP."""
     suffix = path.suffix.lower()
     valid_magic = (
-        raw_bytes.startswith(b"\xff\xd8\xff")
-        or raw_bytes.startswith(b"\x89PNG\r\n\x1a\n")
-        or (raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP")
+        raw_bytes.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n")) or raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP"
     )
     if not valid_magic:
         return None, f"Image raster corrompue ou format non reconnu : {path.name}"
@@ -259,7 +257,7 @@ def _validate_raster_quality(
                     "height": height,
                     "contrast_std": round(mean_std, 2),
                 }, None
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return None, f"Image raster corrompue ou illisible ({path.name}) : {exc}"
 
     # Fallback sans Pillow
@@ -436,7 +434,7 @@ class ImageAgent:
                     ),
                     None,
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 warnings.append(
                     f"VLM indisponible pour {path.name} ({exc}) ; bascule vers fallback CV local."
                 )

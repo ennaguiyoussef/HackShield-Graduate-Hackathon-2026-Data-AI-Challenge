@@ -124,7 +124,7 @@ def _normalize_date(raw: str) -> str | None:
     return None
 
 
-def _format_amount(value: int | float) -> str:
+def _format_amount(value: float) -> str:
     if isinstance(value, int) or float(value).is_integer():
         return str(int(value))
     return f"{value:.2f}"
@@ -255,7 +255,7 @@ def _read_attachment_text(
                     f"PDF sans texte extractible (scan vide ou image sans OCR) : {attachment.raw_path}",
                 )
             return text, None, None
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return (
                 None,
                 PipelineErrorCode.LOW_QUALITY,

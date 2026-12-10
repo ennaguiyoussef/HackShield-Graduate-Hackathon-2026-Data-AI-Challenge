@@ -32,8 +32,8 @@ def _build_minimal_pdf(lines: list[str]) -> bytes:
     objects = [
         b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
         b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-        b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
-        b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+        (b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+        b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"),
         b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
         (
             f"5 0 obj\n<< /Length {len(stream)} >>\nstream\n".encode("ascii")
@@ -288,7 +288,7 @@ def test_agents_on_synthetic_dataset_claims() -> None:
         from vericlaim.ingestion.loaders import load_synthetic_claims
 
         claims = load_synthetic_claims()
-    except Exception:
+    except (ImportError, AttributeError):
         raw_payload = json.loads(claims_file.read_text(encoding="utf-8"))
         raw_list = raw_payload if isinstance(raw_payload, list) else raw_payload.get("claims", [])
         claims = []
