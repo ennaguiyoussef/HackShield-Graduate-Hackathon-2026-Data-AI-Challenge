@@ -317,14 +317,16 @@ async def _call_openai_compatible_vlm(
     if "generativelanguage.googleapis.com" in base_url and not base_url.endswith("/openai"):
         base_url = f"{base_url}/openai"
     endpoint = f"{base_url}/chat/completions"
-    async with httpx.AsyncClient(timeout=20.0) as client:
+    async with httpx.AsyncClient(timeout=45.0) as client:
         response = await client.post(
             endpoint,
             headers={"Authorization": f"Bearer {settings.llm_api_key}"},
             json=payload,
         )
         response.raise_for_status()
-        content = response.json()["choices"][0]["message"]["content"]
+        content = response.json()["choices"][0]["message"]["content"].strip()
+        if content.startswith("```"):
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE).strip()
         return json.loads(content)
 
 

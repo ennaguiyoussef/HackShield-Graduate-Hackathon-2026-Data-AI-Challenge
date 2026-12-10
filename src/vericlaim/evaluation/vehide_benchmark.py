@@ -21,6 +21,7 @@ from vericlaim.ingestion.validator import validate_attachment_file
 from vericlaim.schemas.claim import Attachment, ClaimInput
 from vericlaim.schemas.errors import PipelineErrorCode
 
+_IMAGE_EXTS: frozenset[str] = frozenset({".jpg", ".jpeg", ".png", ".webp"})
 _NO_DAMAGE_LABELS: frozenset[str] = frozenset(
     {"none", "no_damage", "no-damage", "clear", "intact", "xe_binh_thuong", "normal"}
 )
@@ -101,19 +102,23 @@ def _discover_annotation_file(dataset_dir: Path) -> Path | None:
     return None
 
 
-def _resolve_image_path(dataset_dir: Path, filename: str) -> Path | None:
-    clean_name = Path(filename).name
-    candidates = (
-        dataset_dir / "image" / clean_name,
-        dataset_dir / "images" / clean_name,
-        dataset_dir / "validation" / clean_name,
-        dataset_dir / filename,
-        dataset_dir / clean_name,
-    )
-    for cand in candidates:
-        if cand.is_file():
-            return cand.resolve()
-    return None
+def _index_local_images(dataset_dir: Path) -> dict[str, Path]:
+    """Indexe récursivement les images disponibles (gère `validation/validation/`, `image/image/`, etc.)."""
+    index: dict[str, Path] = {}
+    for path in dataset_dir.rglob("*"):
+        if path.is_file() and path.suffix.lower() in _IMAGE_EXTS:
+            index.setdefault(path.name.lower(), path.resolve())
+    return index
+
+
+def _resolve_image_path(
+    dataset_dir: Path, filename: str, image_index: dict[str, Path]
+) -> Path | None:
+    direct = (dataset_dir / filename).resolve()
+    if direct.is_file():
+        return direct
+    clean_name = Path(filename).name.lower()
+    return image_index.get(clean_name)
 
 
 def _extract_region_classes(regions: Any) -> list[str]:
@@ -177,6 +182,7 @@ def load_vehide_samples(
     elif isinstance(raw_data, list):
         records = [item for item in raw_data if isinstance(item, dict)]
 
+    image_index = _index_local_images(dataset_dir)
     samples: list[VehideSampleEntry] = []
     for rec in records:
         filename = str(rec.get("name") or rec.get("filename") or "").strip()
@@ -184,7 +190,7 @@ def load_vehide_samples(
             continue
         classes = _extract_region_classes(rec.get("regions"))
         has_damage, severity = _map_classes_to_truth(classes)
-        resolved = _resolve_image_path(dataset_dir, filename)
+        resolved = _resolve_image_path(dataset_dir, filename, image_index)
         if resolved is None:
             continue
         samples.append(
@@ -365,11 +371,22 @@ async def run_vehide_benchmark(
     recall = _safe_div(tp, tp + fn)
     f1 = _safe_div(2 * precision * recall, precision + recall)
 
+    mode_counts = Counter(item.analysis_mode for item in evaluations)
+    dominant_mode = mode_counts.most_common(1)[0][0] if mode_counts else requested_mode
+    notes = [
+        "Benchmark execute hors Git sur dataset VehiDE (Apache 2.0) — aucune image binaire exportee."
+    ]
+    if requested_mode == "vlm" and mode_counts.get("local_cv_fallback", 0) > 0:
+        notes.append(
+            f"Bascule locale sur {mode_counts['local_cv_fallback']}/{total} image(s) "
+            "(quota ou erreur VLM temporaire)."
+        )
+
     report = VehideBenchmarkReport(
         dataset_source=str(target_dir),
         dataset_dir_present=True,
         annotation_file=str(resolved_anno),
-        analysis_mode=evaluations[0].analysis_mode if evaluations else requested_mode,
+        analysis_mode=dominant_mode,
         total_annotations_found=total_annos,
         matched_local_images=len(samples),
         evaluated_samples=total,
@@ -385,9 +402,7 @@ async def run_vehide_benchmark(
         p95_latency_ms=_percentile(latencies, 95.0),
         class_distribution=dict(sorted(class_counter.items())),
         sample_results=evaluations,
-        notes=[
-            "Benchmark execute hors Git sur dataset VehiDE (Apache 2.0) — aucune image binaire exportee."
-        ],
+        notes=notes,
     )
 
     if output_path is not None:

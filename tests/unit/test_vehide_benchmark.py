@@ -114,3 +114,24 @@ def test_vehide_benchmark_via_annotations_partial_images_and_vlm_mock(tmp_path: 
     local_report = asyncio.run(run_vehide_benchmark(dataset_dir=vehide_dir, enable_vlm=False))
     assert local_report.evaluated_samples == 4
     assert local_report.analysis_mode == "local_cv_fallback"
+
+
+def test_vehide_benchmark_resolves_nested_kaggle_directories(tmp_path: Path) -> None:
+    """Reproduit l'arborescence imbriquée réelle Kaggle (`validation/validation/`)."""
+    vehide_dir = tmp_path / "vehide_nested"
+    nested_dir = vehide_dir / "validation" / "validation"
+    nested_dir.mkdir(parents=True)
+
+    _write_test_png(nested_dir / "nested_dent_01.png")
+    _write_test_png(nested_dir / "nested_clear_02.png")
+
+    annos = {
+        "nested_dent_01.png": {"name": "nested_dent_01.png", "regions": [{"class": "mop_lom"}]},
+        "nested_clear_02.png": {"name": "nested_clear_02.png", "regions": []},
+    }
+    (vehide_dir / "0Val_via_annos.json").write_text(json.dumps(annos), encoding="utf-8")
+
+    report = asyncio.run(run_vehide_benchmark(dataset_dir=vehide_dir, enable_vlm=False))
+    assert report.dataset_dir_present is True
+    assert report.matched_local_images == 2
+    assert report.evaluated_samples == 2
