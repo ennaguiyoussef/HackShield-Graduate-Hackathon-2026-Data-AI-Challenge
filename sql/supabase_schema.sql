@@ -102,12 +102,12 @@ ALTER TABLE public.human_reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.agent_runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.claim_history ENABLE ROW LEVEL SECURITY;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.claims TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.evidence_stores TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.decisions TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.human_reviews TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.agent_runs TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.claim_history TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.claims TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.evidence_stores TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.decisions TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.human_reviews TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.agent_runs TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.claim_history TO anon, authenticated, service_role;
 
 DO $$
 DECLARE
