@@ -23,7 +23,11 @@ export default function HumanReviewPage() {
       setReviews(res.items);
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible de charger la file de revue.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger la file de revue humaine."
+      );
     } finally {
       setLoading(false);
     }
@@ -40,7 +44,9 @@ export default function HumanReviewPage() {
       await Promise.all([evaluateClaim("CLM-SYN-002"), evaluateClaim("CLM-SYN-003")]);
       await loadQueue();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erreur lors de l'alimentation de la file.");
+      setError(
+        err instanceof Error ? err.message : "Erreur lors de l'alimentation de la file."
+      );
       setLoading(false);
     }
   };
@@ -66,134 +72,157 @@ export default function HumanReviewPage() {
         reviewer_name: reviewerName.trim() || "Gestionnaire VeriClaim",
         reviewer_comment: comments[item.id] ?? "",
         final_decision: finalDecision,
-        final_amount_eur: parsedAmount !== null && !Number.isNaN(parsedAmount) ? parsedAmount : null,
+        final_amount_eur:
+          parsedAmount !== null && !Number.isNaN(parsedAmount) ? parsedAmount : null,
       });
       await loadQueue();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erreur lors de la validation.");
+      setError(
+        err instanceof Error ? err.message : "Erreur lors de l'enregistrement de la décision."
+      );
       setLoading(false);
     }
   };
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900">
-              Portail de revue humaine (HITL)
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              File d&apos;attente des dossiers orientés vers{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">human_review</code>{" "}
-              (ex. CLM-SYN-002) ou{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">fraud_review</code>{" "}
-              (ex. CLM-SYN-003). Un signal élevé ne constitue jamais une preuve.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => void handleSeedDemoQueue()}
-              className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
-            >
-              Alimenter avec CLM-SYN-002 &amp; 003
-            </button>
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => void loadQueue()}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Actualiser
-            </button>
-          </div>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+        <div>
+          <h1 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+            File de revue humaine
+          </h1>
+          <p className="mt-1 max-w-2xl text-sm text-ink-muted">
+            Arbitrage manuel des dossiers incomplets ou présentant des contradictions matérielles.
+            Un signal de risque élevé oriente la vérification sans jamais constituer une preuve.
+          </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void handleSeedDemoQueue()}
+            className="rounded-md bg-steel px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-steel-hover disabled:opacity-50"
+          >
+            Charger CLM-SYN-002 et 003
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void loadQueue()}
+            className="inline-flex items-center gap-1.5 rounded-md border border-line bg-sheet px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-ledger"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Actualiser
+          </button>
+        </div>
+      </div>
+
+      {/* Barre de filtres */}
+      <section className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-sheet px-4 py-3 text-xs">
+        <label className="flex items-center gap-2 text-ink-muted">
+          <span>Statut</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-700"
+            className="rounded-md border border-line bg-sheet px-2.5 py-1.5 text-ink"
           >
-            <option value="pending">En attente (pending)</option>
+            <option value="pending">En attente</option>
             <option value="all">Tous les statuts</option>
             <option value="approved">Approuvés</option>
             <option value="rejected">Refusés</option>
             <option value="need_more_docs">Pièces demandées</option>
           </select>
+        </label>
 
+        <label className="flex items-center gap-2 text-ink-muted">
+          <span>File</span>
           <select
             value={queueFilter}
             onChange={(e) =>
               setQueueFilter(e.target.value as "" | "human_review" | "fraud_review")
             }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-700"
+            className="rounded-md border border-line bg-sheet px-2.5 py-1.5 text-ink"
           >
             <option value="">Toutes les files</option>
-            <option value="human_review">human_review (pièces)</option>
-            <option value="fraud_review">fraud_review (contradictions)</option>
+            <option value="human_review">Revue pièces (human_review)</option>
+            <option value="fraud_review">Revue contradictions (fraud_review)</option>
           </select>
+        </label>
 
+        <label className="ml-auto flex items-center gap-2 text-ink-muted">
+          <span>Gestionnaire</span>
           <input
             type="text"
             value={reviewerName}
             onChange={(e) => setReviewerName(e.target.value)}
             placeholder="Nom du gestionnaire"
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-800"
+            className="w-48 rounded-md border border-line bg-sheet px-2.5 py-1.5 text-ink"
           />
+        </label>
+      </section>
+
+      {error && (
+        <div
+          role="alert"
+          className="rounded-md border border-bordeaux-border bg-bordeaux-soft px-4 py-3 text-sm text-bordeaux"
+        >
+          {error}
         </div>
+      )}
 
-        {error && (
-          <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-            {error}
+      {/* Liste des dossiers */}
+      <div className="space-y-4">
+        {reviews.length === 0 ? (
+          <div className="rounded-md border border-dashed border-line bg-sheet p-8 text-center">
+            <p className="font-serif text-lg text-ink">Aucun dossier dans cette file</p>
+            <p className="mt-1 text-sm text-ink-muted">
+              Utilisez le bouton « Charger CLM-SYN-002 et 003 » pour alimenter la file de revue.
+            </p>
           </div>
-        )}
-
-        <div className="mt-5 space-y-4">
-          {reviews.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
-              Aucun dossier dans cette file. Cliquez sur « Alimenter avec CLM-SYN-002 &amp; 003 » pour tester le workflow HITL.
-            </div>
-          ) : (
-            reviews.map((item) => (
-              <div
+        ) : (
+          reviews.map((item) => {
+            const isFraudQueue = item.queue_type === "fraud_review";
+            return (
+              <article
                 key={item.id}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-4"
+                className={`rounded-md border border-line border-l-4 bg-sheet p-5 ${
+                  isFraudQueue ? "border-l-bordeaux" : "border-l-ochre"
+                }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-slate-900">{item.claim_id}</span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono text-sm font-semibold text-ink">
+                      {item.claim_id}
+                    </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        item.queue_type === "fraud_review"
-                          ? "bg-red-100 text-red-800"
-                          : "bg-amber-100 text-amber-800"
+                      className={`rounded border px-2 py-0.5 text-xs font-medium ${
+                        isFraudQueue
+                          ? "border-bordeaux-border bg-bordeaux-soft text-bordeaux"
+                          : "border-ochre-border bg-ochre-soft text-ochre"
                       }`}
                     >
-                      {item.queue_type}
+                      {isFraudQueue ? "Revue contradictions" : "Revue pièces"}
                     </span>
-                    <span className="rounded bg-white px-2 py-0.5 text-xs font-medium text-slate-600">
+                    <span className="rounded bg-ledger px-2 py-0.5 text-xs text-ink-muted">
                       {item.review_status}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-600">
-                    Score fraude : {(item.fraud_score ?? 0).toFixed(2)}
+                  <div className="tabular-nums text-xs font-medium text-ink-muted">
+                    Score de risque : {(item.fraud_score ?? 0).toFixed(2)}
                   </div>
                 </div>
 
-                <p className="mt-2 text-xs text-slate-700">
+                <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-ink">
                   {item.explanation || item.reviewer_comment}
                 </p>
 
                 {item.citations && item.citations.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.citations.map((cit) => (
                       <span
                         key={cit}
-                        className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] text-emerald-900"
+                        className="rounded border border-verified-border bg-verified-soft px-2 py-0.5 font-mono text-[11px] text-verified"
                       >
                         {cit}
                       </span>
@@ -202,15 +231,15 @@ export default function HumanReviewPage() {
                 )}
 
                 {item.review_status === "pending" ? (
-                  <div className="mt-3 grid gap-2 sm:grid-cols-4">
+                  <div className="mt-4 grid gap-2.5 border-t border-line-soft pt-4 sm:grid-cols-[1fr_160px_auto]">
                     <input
                       type="text"
                       value={comments[item.id] ?? ""}
                       onChange={(e) =>
                         setComments((prev) => ({ ...prev, [item.id]: e.target.value }))
                       }
-                      placeholder="Note d'examen gestionnaire..."
-                      className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:col-span-2"
+                      placeholder="Motif de la décision gestionnaire..."
+                      className="rounded-md border border-line bg-sheet px-3 py-1.5 text-xs text-ink"
                     />
                     <input
                       type="number"
@@ -218,33 +247,33 @@ export default function HumanReviewPage() {
                       onChange={(e) =>
                         setAmounts((prev) => ({ ...prev, [item.id]: e.target.value }))
                       }
-                      placeholder="Montant retenu (EUR)"
-                      className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      placeholder="Montant retenu (€)"
+                      className="tabular-nums rounded-md border border-line bg-sheet px-3 py-1.5 text-xs text-ink"
                     />
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
                         disabled={loading}
                         onClick={() => void handleDecision(item, "approved")}
-                        className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-verified px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
                       >
                         <Check className="h-3.5 w-3.5" />
-                        Valider
+                        Approuver
                       </button>
                       <button
                         type="button"
                         disabled={loading}
                         onClick={() => void handleDecision(item, "need_more_docs")}
-                        className="inline-flex items-center gap-1 rounded bg-amber-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-amber-700"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-ochre px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
                       >
                         <FileWarning className="h-3.5 w-3.5" />
-                        Pièces
+                        Demander pièces
                       </button>
                       <button
                         type="button"
                         disabled={loading}
                         onClick={() => void handleDecision(item, "rejected")}
-                        className="inline-flex items-center gap-1 rounded bg-rose-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-bordeaux px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
                       >
                         <X className="h-3.5 w-3.5" />
                         Refuser
@@ -252,17 +281,19 @@ export default function HumanReviewPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-2 text-xs text-slate-600">
-                    Traité par <span className="font-semibold">{item.reviewer_name ?? "—"}</span> ·
-                    Décision : <span className="font-semibold">{item.final_decision ?? "—"}</span>
-                    {item.final_amount_eur !== null ? ` · ${item.final_amount_eur} EUR` : ""}
+                  <div className="mt-3 border-t border-line-soft pt-3 text-xs text-ink-muted">
+                    Traité par{" "}
+                    <span className="font-semibold text-ink">{item.reviewer_name ?? "—"}</span>,
+                    décision{" "}
+                    <span className="font-semibold text-ink">{item.final_decision ?? "—"}</span>
+                    {item.final_amount_eur !== null ? ` (${item.final_amount_eur} €)` : ""}
                   </div>
                 )}
-              </div>
-            ))
-          )}
-        </div>
-      </section>
+              </article>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }
